@@ -216,7 +216,7 @@ button.chip:hover{border-color:var(--brand);color:var(--brand)}
 #dk2Table .cell.thu{width:76px;padding:6px 8px;text-align:right}
 .hb:hover .fill{transform:translateX(5px)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--muted)}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-2px}
-.dkt td,.dkt th{vertical-align:middle}.dkt .cell{width:100px;padding:6px 9px;text-align:right;border-radius:10px}.dkt tr.sel td{background:var(--brand-soft)}.dkt tr.warnrow td:first-child{box-shadow:inset 3px 0 0 var(--peach)}
+.dkt td,.dkt th{vertical-align:middle}.dkt .cell{width:100px;padding:6px 9px;text-align:right;border-radius:10px}.dkt tr.dksel td{background:var(--brand-soft)}.dkt tr.warnrow td:first-child{box-shadow:inset 3px 0 0 var(--peach)}
 .glink{border:0;background:transparent;color:var(--brand);font-weight:600;padding:0;text-align:left;cursor:pointer}.glink:hover{text-decoration:underline}
 .tick{display:inline-flex;gap:6px;align-items:center;cursor:pointer;font-size:13.5px}.tick input{width:18px;height:18px;accent-color:var(--peach-2)}
 .mini-prog{display:inline-block;width:46px;height:6px;border-radius:6px;background:var(--surface-2);margin-right:8px;vertical-align:middle;overflow:hidden}.mini-prog i{display:block;height:100%;background:var(--peach)}
@@ -2148,7 +2148,7 @@ function renderReg(){if(view!=='dangky')return;renderDkTop();
     const show=rows.filter(r=>(!only||r.ve||r.dt||r.kh||r.key===dkSel)&&(!q||norm(r.name+' '+r.ban+' '+r.tn).includes(q))).sort((a,b)=>banCmp(a,b));
     $('#dk1Count').textContent=`${act.filter(r=>r.ve||r.kh).length} nhóm · ${T.ntv} TVV · ${T.info}/${T.ve} vé có thông tin`;
     $('#dkTable').innerHTML=show.length?`<thead><tr><th>Ban</th><th>Nhóm</th><th class="n">Số lượng TVV <br>mời khách</th><th class="n">Số lượng vé</th><th class="n">KH đã có <br>thông tin</th><th class="dkx">Trưởng nhóm</th><th class="n dkx">Vé đã nộp tiền</th><th class="n dkx">Mục tiêu doanh thu<br><small>(triệu đ)</small></th><th class="n dkx">FYP dự kiến<br><small>(triệu đ)</small></th><th class="n dkx">Đạt</th></tr></thead>
-      <tbody>${show.map(r=>`<tr class="${dkSel===r.key?'sel':''}"><td>${esc(r.ban||'—')}</td><td><button type="button" class="glink" data-to3="${k(r)}" title="Xem TVV của nhóm">${esc(r.name)}</button></td>
+      <tbody>${show.map(r=>`<tr class="${dkSel===r.key?'dksel':''}"><td>${esc(r.ban||'—')}</td><td><button type="button" class="glink" data-to3="${k(r)}" title="Xem TVV của nhóm">${esc(r.name)}</button></td>
         <td class="n num"><button type="button" class="nlink" data-to3="${k(r)}" title="Xem TVV của nhóm">${r.ntv}</button></td><td class="n num"><b>${r.ve}</b></td>
         <td class="n num"><button type="button" class="nlink" data-to2="${k(r)}" title="Xem khách của nhóm">${r.info}</button>${lackTag(r.info,r.ve)}</td>
         <td class="dkx">${esc(r.tn||'—')}</td><td class="n num dkx">${r.paid} / ${r.ve}</td>
@@ -2162,7 +2162,7 @@ function renderReg(){if(view!=='dangky')return;renderDkTop();
     const show=all.filter(r=>(!dkFilter||r.gk===dkFilter)&&(!q||norm(r.name+' '+r.code+' '+r.ban+' '+r.group).includes(q))),z=f=>show.reduce((a,r)=>a+r[f],0),nt=show.filter(r=>!r.rest).length;
     $('#dk3Count').textContent=`${nt} TVV · ${z('info')}/${z('ve')} vé có thông tin`;
     $('#dk3Table').innerHTML=show.length?`<thead><tr><th rowspan="2">Ban</th><th rowspan="2">Nhóm</th><th rowspan="2">TVV</th><th class="n" rowspan="2">Số lượng vé<br><small>(nhập tay)</small></th><th class="n" rowspan="2">Số lượng KH <br>có thông tin</th><th colspan="2" style="text-align:center">Ghi chú số lượng</th><th class="n dkx" rowspan="2">Vé đã nộp tiền</th><th class="n dkx" rowspan="2">FYP dự kiến<br><small>(triệu đ)</small></th></tr><tr>${xTh('n','n')}</tr></thead>
-      <tbody>${show.map(r=>{const K=esc(r.key),num=(v,f)=>v?`<button type="button" class="nlink" data-totv="${K}" data-fl="${f}" title="Xem khách">${v}</button>`:'0';return`<tr class="${dkSelTv===r.key?'sel':''}"><td>${esc(r.ban||'—')}</td><td><button type="button" class="glink" data-g1="${esc(r.gk)}" title="Xem nhóm ở tab Nhóm">${esc(r.group)}</button></td>
+      <tbody>${show.map(r=>{const K=esc(r.key),num=(v,f)=>v?`<button type="button" class="nlink" data-totv="${K}" data-fl="${f}" title="Xem khách">${v}</button>`:'0';return`<tr class="${dkSelTv===r.key?'dksel':''}"><td>${esc(r.ban||'—')}</td><td><button type="button" class="glink" data-g1="${esc(r.gk)}" title="Xem nhóm ở tab Nhóm">${esc(r.group)}</button></td>
         <td>${r.rest?`<i class="count" title="Số vé nhóm đã báo chung, chưa chia cho TVV nào. Nhập vé cho TVV thì số này tự giảm.">${esc(r.label)}</i>`:`<button type="button" class="glink" data-totv="${K}" title="Xem khách của TVV">${esc(r.label)}</button>`}</td>
         <td class="n"><input class="inp num cell" inputmode="numeric" data-tvve="${K}" data-nav="tv:${K}" value="${r.veM||''}" placeholder="${r.kh||0}" aria-label="Số vé của ${esc(r.label)}" title="${r.veM?'Số vé nhập tay. Xoá trống để tự lấy theo khách đã nhập ('+r.kh+')':'Đang lấy theo khách đã nhập. Gõ số để nhập tay'}"></td>
         <td class="n num">${r.rest?'—':num(r.info,'')+lackTag(r.info,r.ve)}</td><td class="n num">${r.rest?'—':num(r.dh,'dh')}</td><td class="n num">${r.rest?'—':num(r.ht,'ht')}</td><td class="n num dkx">${r.paid} / ${r.ve}</td><td class="n num dkx">${fmt(r.thu)||0}</td></tr>`}).join('')}</tbody>
@@ -2259,7 +2259,7 @@ $$('#dkTab button').forEach(b=>b.onclick=()=>{dkTabN=b.dataset.t;renderReg();upd
 $('#dkQ').oninput=renderReg;$('#dkOnly').onchange=renderReg;$('#dk2Q').oninput=renderReg;$('#dk2Group').onchange=e=>{dkFilter=e.target.value;dkF.tvv='';renderReg()};
 $('#dk3Q').oninput=renderReg;$('#dk3Group').onchange=e=>{dkFilter=e.target.value;renderReg()};$('#dk3Clr').onclick=()=>{dkFilter='';$('#dk3Q').value='';renderReg()};
 $('#dkMoreBtn').onclick=()=>{dkMore=!dkMore;try{localStorage.setItem('hnkh-more',dkMore?'1':'0')}catch(e){}if(!dkMore)Object.assign(dkF,{phong:'',day:'',tn:'',paid:''});renderReg()};
-const dkShow=t=>setTimeout(()=>$(t+' tr.sel')?.scrollIntoView({block:'center',behavior:'smooth'}),60);
+const dkShow=t=>setTimeout(()=>$(t+' tr.dksel')?.scrollIntoView({block:'center',behavior:'smooth'}),60);
 document.addEventListener('click',async e=>{
   if(!e.target.closest('#v-dangky'))return;
   const g3=e.target.closest('[data-to3]');if(g3){dkGo('3',()=>{dkFilter=g3.dataset.to3;dkSelTv=null;$('#dk3Q').value=''});window.scrollTo({top:0});return}
