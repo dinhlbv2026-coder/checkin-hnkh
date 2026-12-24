@@ -2390,9 +2390,9 @@ $('#tvAdd').onclick=tvAddRow;
 function linkBook(){const wb=new ExcelJS.Workbook(),N1='Tổng theo nhóm',N2='Tổng theo TVV',N3='KH',E=EV(),FN={name:'Times New Roman',size:12},th={style:'thin'},BD={top:th,left:th,bottom:th,right:th},F0=6;
   wb.calcProperties.fullCalcOnLoad=true;
   const tv=tvRows(),ks=[];const byT=new Map(tv.map(r=>[r.key,r]));
-  dkKhList().forEach(c=>persons(c).forEach(p=>{if(p.name)ks.push({...p,t:byT.get(khTv(c)),at:c.at||0})}));
+  dkKhList().forEach(c=>persons(c).forEach(p=>{const paid=p.i?0:Math.min(nVe(c),+c.paid||0),note=p.i?'':String(c.note||'').trim();if(p.name||paid||note)ks.push({...p,dh:!!p.name&&p.dh,ht:!!p.name&&p.ht,paid,note,t:byT.get(khTv(c)),at:c.at||0})}));
   const ord=new Map(tv.map((r,i)=>[r.key,i]));ks.sort((a,b)=>ord.get(a.t.key)-ord.get(b.t.key)||a.at-b.at||a.i-b.i);
-  const gm=new Map();tv.forEach(r=>{let g=gm.get(r.gk);if(!g)gm.set(r.gk,g={ban:r.ban,name:r.group,ntv:0,ve:0,info:0});if(!r.rest)g.ntv++;g.ve+=r.ve;g.info+=r.info});const gs=[...gm.values()];
+  const gm=new Map();tv.forEach(r=>{let g=gm.get(r.gk);if(!g)gm.set(r.gk,g={ban:r.ban,name:r.group,ntv:0,ve:0,info:0,paid:0});if(!r.rest)g.ntv++;g.ve+=r.ve;g.info+=r.info;g.paid+=r.paid});const gs=[...gm.values()];
   const gn=new Map(tv.map(r=>[r.gk,gm.get(r.gk).name])),L2=F0+tv.length+500,L3=F0+ks.length+500,L1=F0+gs.length+500,q=x=>'"'+String(x).replace(/"/g,'""')+'"';
   const R2=c=>`'${N2}'!$${c}$${F0}:$${c}$${L2}`,R3=c=>`'${N3}'!$${c}$${F0}:$${c}$${L3}`,f=(formula,result)=>({formula,result});
   const mk=(nm,w,title,note,head,sub)=>{const n=w.length,ws=wb.addWorksheet(nm,{views:[{state:'frozen',ySplit:F0-1}],pageSetup:{paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0}});ws.columns=w.map(width=>({width}));
@@ -2403,22 +2403,22 @@ function linkBook(){const wb=new ExcelJS.Workbook(),N1='Tổng theo nhóm',N2='T
   const put=(ws,r,vals,from,bold)=>vals.forEach((v,i)=>{const x=ws.getCell(r,i+1);x.value=v===''?null:v;x.font={...FN,bold:!!bold};x.border=BD;x.alignment={vertical:'middle',horizontal:i>=from?'center':undefined};if(bold)x.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFAF2E8'}}});
   const hn=E.hnUp+(S.event.ngayHN?' — NGÀY '+dmy(S.event.ngayHN):''),sum=(c,l,res)=>f(`SUM(${c}${F0}:${c}${l})`,res),z=(l,k)=>l.reduce((a,x)=>a+x[k],0);
   /* sheet KH */
-  const w3=mk(N3,[24,24,34,34,12,12],`DANH SÁCH KHÁCH HÀNG ${hn}`,`Mỗi người một dòng. Đánh x vào cột Đáo hạn, HTĐP; thêm dòng mới thì ghi đúng tên Nhóm và TVV như sheet “${N2}”`,['Ban','Nhóm','TVV','Họ tên khách hàng','Đáo hạn','HTĐP']);
-  put(w3,3,['Tổng cộng','','',f(`COUNTA(D${F0}:D${L3})`,ks.length),f(`COUNTIF(E${F0}:E${L3},"x")`,ks.filter(k=>k.dh).length),f(`COUNTIF(F${F0}:F${L3},"x")`,ks.filter(k=>k.ht).length)],4,true);w3.getCell(3,4).numFmt='0" khách"';w3.getCell(3,4).alignment={horizontal:'left',vertical:'middle'};
-  ks.forEach((k,i)=>put(w3,F0+i,[k.t.ban,gn.get(k.t.gk),k.t.label,tc(k.name),k.dh?'x':'',k.ht?'x':''],4));
+  const w3=mk(N3,[24,24,34,34,12,12,14,36],`DANH SÁCH KHÁCH HÀNG ${hn}`,`Mỗi người một dòng. Đánh x vào cột Đáo hạn, HTĐP; vé đã nộp tiền ghi ở dòng khách đứng tên đăng ký; thêm dòng mới thì ghi đúng tên Nhóm và TVV như sheet “${N2}”`,['Ban','Nhóm','TVV','Họ tên khách hàng','Đáo hạn','HTĐP','Vé đã nộp tiền','Ghi chú']);
+  put(w3,3,['Tổng cộng','','',f(`COUNTA(D${F0}:D${L3})`,ks.filter(k=>k.name).length),f(`COUNTIF(E${F0}:E${L3},"x")`,ks.filter(k=>k.dh).length),f(`COUNTIF(F${F0}:F${L3},"x")`,ks.filter(k=>k.ht).length),sum('G',L3,z(ks,'paid')),''],4,true);w3.getCell(3,4).numFmt='0" khách"';w3.getCell(3,4).alignment={horizontal:'left',vertical:'middle'};
+  ks.forEach((k,i)=>{put(w3,F0+i,[k.t.ban,gn.get(k.t.gk),k.t.label,tc(k.name),k.dh?'x':'',k.ht?'x':'',k.paid||'',k.note],4);w3.getCell(F0+i,8).alignment={vertical:'middle',wrapText:true}});
   /* sheet TVV */
-  const w2=mk(N2,[24,24,34,14,20,14,14],`TỔNG THEO TVV ${hn}`,`Số lượng vé nhập tay; các cột còn lại đếm tự động từ sheet “${N3}”. ĐH: đáo hạn · HTĐP: hoàn thành đóng phí`,['Ban','Nhóm','TVV','Số lượng vé','Số lượng KH có thông tin','Ghi chú số lượng',''],['','','','','','ĐH','HTĐP']);w2.mergeCells(4,6,4,7);
+  const w2=mk(N2,[24,24,34,14,20,14,14,14],`TỔNG THEO TVV ${hn}`,`Số lượng vé nhập tay; các cột còn lại đếm tự động từ sheet “${N3}”. ĐH: đáo hạn · HTĐP: hoàn thành đóng phí`,['Ban','Nhóm','TVV','Số lượng vé','Số lượng KH có thông tin','Ghi chú số lượng','','Vé đã nộp tiền'],['','','','','','ĐH','HTĐP']);w2.mergeCells(4,6,4,7);
   const nT=tv.filter(r=>!r.rest),nmN={};nT.forEach(r=>{const k=r.label.toLocaleLowerCase('vi');nmN[k]=(nmN[k]||0)+1});
-  put(w2,3,['Tổng cộng','',f(`COUNTIFS(C${F0}:C${L2},"?*",C${F0}:C${L2},"<>${NOTV}")`,nT.length),sum('D',L2,z(tv,'ve')),sum('E',L2,z(tv,'info')),sum('F',L2,z(tv,'dh')),sum('G',L2,z(tv,'ht'))],3,true);w2.getCell(3,3).numFmt='0" TVV"';w2.getCell(3,3).alignment={horizontal:'left',vertical:'middle'};
+  put(w2,3,['Tổng cộng','',f(`COUNTIFS(C${F0}:C${L2},"?*",C${F0}:C${L2},"<>${NOTV}")`,nT.length),sum('D',L2,z(tv,'ve')),sum('E',L2,z(tv,'info')),sum('F',L2,z(tv,'dh')),sum('G',L2,z(tv,'ht')),sum('H',L2,z(tv,'paid'))],3,true);w2.getCell(3,3).numFmt='0" TVV"';w2.getCell(3,3).alignment={horizontal:'left',vertical:'middle'};
   tv.forEach((t,i)=>{const r=F0+i,cr=`${R3('B')},$B${r},${R3('C')},$C${r},${R3('D')},"?*"`;
     put(w2,r,[t.ban,gn.get(t.gk),t.info&&nmN[t.label.toLocaleLowerCase('vi')]===1?f(`HYPERLINK("#'${N3}'!C"&(${F0-1}+MATCH(${q(t.label)},${R3('C')},0)),${q(t.label)})`,t.label):t.label,t.ve,
-      f(`COUNTIFS(${cr})`,t.info),f(`COUNTIFS(${cr},${R3('E')},"x")`,t.dh),f(`COUNTIFS(${cr},${R3('F')},"x")`,t.ht)],3)});
+      f(`COUNTIFS(${cr})`,t.info),f(`COUNTIFS(${cr},${R3('E')},"x")`,t.dh),f(`COUNTIFS(${cr},${R3('F')},"x")`,t.ht),f(`SUMIFS(${R3('G')},${R3('B')},$B${r},${R3('C')},$C${r})`,t.paid)],3)});
   /* sheet nhóm */
-  const w1=mk(N1,[24,24,20,16,22],`TỔNG THEO NHÓM ${hn}`,`Cộng tự động từ sheet “${N2}”`,['Ban','Nhóm','Số lượng TVV mời khách','Số lượng vé','Số lượng KH đã có thông tin']);
-  put(w1,3,['Tổng cộng',f(`COUNTA(B${F0}:B${L1})`,gs.length),sum('C',L1,z(gs,'ntv')),sum('D',L1,z(gs,'ve')),sum('E',L1,z(gs,'info'))],1,true);w1.getCell(3,2).numFmt='0" nhóm"';
+  const w1=mk(N1,[24,24,20,16,22,16],`TỔNG THEO NHÓM ${hn}`,`Cộng tự động từ sheet “${N2}”`,['Ban','Nhóm','Số lượng TVV mời khách','Số lượng vé','Số lượng KH đã có thông tin','Vé đã nộp tiền']);
+  put(w1,3,['Tổng cộng',f(`COUNTA(B${F0}:B${L1})`,gs.length),sum('C',L1,z(gs,'ntv')),sum('D',L1,z(gs,'ve')),sum('E',L1,z(gs,'info')),sum('F',L1,z(gs,'paid'))],1,true);w1.getCell(3,2).numFmt='0" nhóm"';
   gs.forEach((g,i)=>{const r=F0+i;put(w1,r,[g.ban,f(`HYPERLINK("#'${N2}'!B"&(${F0-1}+MATCH(${q(g.name)},${R2('B')},0)),${q(g.name)})`,g.name),
-    f(`COUNTIFS(${R2('B')},$B${r},${R2('C')},"?*",${R2('C')},"<>${NOTV}")`,g.ntv),f(`SUMIFS(${R2('D')},${R2('B')},$B${r})`,g.ve),f(`SUMIFS(${R2('E')},${R2('B')},$B${r})`,g.info)],2)});
-  [[w1,gs,'E'],[w2,tv,'G'],[w3,ks,'F']].forEach(([w,l,c])=>{if(l.length)w.autoFilter=`A5:${c}${F0-1+l.length}`});
+    f(`COUNTIFS(${R2('B')},$B${r},${R2('C')},"?*",${R2('C')},"<>${NOTV}")`,g.ntv),f(`SUMIFS(${R2('D')},${R2('B')},$B${r})`,g.ve),f(`SUMIFS(${R2('E')},${R2('B')},$B${r})`,g.info),f(`SUMIFS(${R2('H')},${R2('B')},$B${r})`,g.paid)],2)});
+  [[w1,gs,'F'],[w2,tv,'H'],[w3,ks,'H']].forEach(([w,l,c])=>{if(l.length)w.autoFilter=`A5:${c}${F0-1+l.length}`});
   return wb}
 $('#dkExport').onclick=async()=>{if(!window.ExcelJS)return toast('Chưa tải được thư viện Excel — kiểm tra mạng');if(!tvRows().length)return toast('Chưa có số liệu đăng ký để xuất');
   const buf=await linkBook().xlsx.writeBuffer();download(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),`Dang ky HNKH 3 sheet ${dmy(today()).replace(/\//g,'.')}.xlsx`);toast('Đã xuất 1 file gồm 3 sheet liên kết')};
