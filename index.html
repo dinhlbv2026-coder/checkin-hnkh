@@ -102,6 +102,7 @@ h2{font-size:20px;margin:0 0 4px}
 .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:5px 11px;font-size:13px;white-space:nowrap}
 button.chip:hover{border-color:var(--brand);color:var(--brand)}
 .chip.solid{background:var(--brand-soft);border-color:transparent;color:var(--brand);font-weight:600}
+.paychip{display:inline-flex;align-items:center;min-height:32px;margin-top:4px;padding:4px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--warn);font:inherit;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}.paychip.du{color:var(--ok)}.rr .c1 .paychip{display:flex;width:max-content}
 .tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
 .tag.ok{background:var(--ok-soft);color:var(--ok)}
 .tag.wait{background:var(--accent-soft);color:var(--warn)}
@@ -1001,6 +1002,7 @@ body.ci-full .board .rr .c1 b{font-size:18px}
       <div style="position:relative"><label class="lbl">Ban/nhóm</label><input class="inp" id="dGroup"><div class="pick" id="pDG" hidden></div></div>
       <div><label class="lbl">Phí đăng ký tại HNKH</label><input class="inp num" id="dFee" inputmode="decimal"></div>
     </div>
+    <div class="field" id="dPaidWrap" hidden><label class="lbl" for="dPaid">Vé đã nộp tiền <span class="count" id="dPaidOf"></span></label><input class="inp num" id="dPaid" type="number" min="0" step="1" inputmode="numeric"></div>
     <div class="field"><label class="lbl">Ghi chú</label><input class="inp" id="dNote"></div>
     <div class="row2">
       <label class="toggle"><input type="checkbox" id="dGift"> Đã nhận quà</label>
@@ -1267,7 +1269,7 @@ function renderRegList(){const card=$('#regCard');if(!card)return;
   $('#regRows').className='reg'+(open?' open':'');
   $('#regRows').innerHTML=wait.length?`<div class="rr head"><div class="c0">TT</div><div>Tên khách hàng</div><div>Tên TVV</div><div>Nhóm</div><div></div></div>`+show.map((g,i)=>
     `<div class="rr${g.attended?' in':''}${mine(g)&&regMode!=='tvv'?' me':''}${g.id===lastId?' new':''}"${g.attended?'':` data-ci="${g.id}" role="button" tabindex="0"`}>
-      <div class="c0 num">${i+1}</div><div class="c1"><b>${esc(g.name)}</b><small>${esc(g.tvvName||'—')} · ${esc(g.group||'')}</small>${g.registered?'':'<span class="tag gray">Khách mới</span>'}</div>
+      <div class="c0 num">${i+1}</div><div class="c1"><b>${esc(g.name)}</b><small>${esc(g.tvvName||'—')} · ${esc(g.group||'')}</small>${g.registered?'':'<span class="tag gray">Khách mới</span>'}${payChip(g)}</div>
       <div class="c2">${esc(g.tvvName||'—')}</div><div class="c3">${esc(g.group||'')}</div>
       <div class="c4">${g.attended?`<span class="tag ok">✓ ${hm(g.at)}</span><button type="button" class="mini" title="Sửa" data-ed="${g.id}">${PEN}</button>`:'<span class="cta">Đến dự</span>'}<button type="button" class="mini del" title="Xoá / huỷ checkin" data-del="${g.id}">${TRASH}</button></div></div>`).join('')+
     ''
@@ -1291,6 +1293,21 @@ $('#regMoreBtn').onclick=()=>{const f=$('#regFilters'),o=f.hidden;f.hidden=!o;$(
 $('#regToggle').onclick=()=>{S.listCollapsed=!S.listCollapsed;save();renderRegList()};
 /* ===== lọc + xuất danh sách khách bên Checkin ===== */
 var ciF={phong:'',tvv:'',info:''},ciLastList=[];
+/* ===== vé đã nộp tiền: sửa ngay ở Checkin, cùng một số với phần Đăng ký ===== */
+function payOf(g){const c=g&&g.regId&&S.reg&&S.reg.kh&&S.reg.kh[g.regId];return c&&c.id?{c,ve:nVe(c),paid:Math.min(nVe(c),+c.paid||0)}:null}
+function payChip(g){const p=payOf(g);return p?`<button type="button" class="paychip${p.paid>=p.ve?' du':''}" data-pay="${esc(g.id)}" title="Sửa số vé đã nộp tiền">Đã nộp ${p.paid}/${p.ve} vé</button>`:''}
+/* chỉ gửi đúng ô "paid" của khách này (không gửi cả khối đăng ký) để nhiều máy ở cửa không đè số của nhau */
+function setPaid(g,v){const p=payOf(g);if(!p)return false;if(infoLocked()){toast('Đã khoá thông tin khách hàng, không sửa được số vé đã nộp');return false}
+  v=Math.min(p.ve,Math.max(0,Math.round(+v||0)));if(v===p.paid)return true;
+  const rieng=SY.on&&snap&&!('reg' in SY.pend)&&snap.r===regKey();p.c.paid=v;regSnapshot();
+  if(rieng){SY.pend['reg/kh/'+p.c.id+'/paid']=v;const d=today();SY.pend['reg/days/'+d]=cleanRec(S.reg.days[d]);snap.r=regKey();sySave();clearTimeout(flushT);flushT=setTimeout(flush,300)}
+  save();return true}
+async function askPaid(id){const g=S.guests.find(x=>x.id===id),p=payOf(g);if(!p)return;if(infoLocked())return toast('Đã khoá thông tin khách hàng, không sửa được số vé đã nộp');
+  const nhieu=p.ve>1,v=await ask('Vé đã nộp tiền',`<b>${esc(g.name)}</b> · ${p.ve} vé · đang ghi đã nộp <b>${p.paid}</b>`+(nhieu?`<label class="lbl" for="askInput" style="display:block;margin-top:12px">Số vé đã nộp tiền</label><input class="inp num" id="askInput" type="number" min="0" max="${p.ve}" step="1" inputmode="numeric" value="${p.paid}">`:''),
+    nhieu?[{v:'luu',l:'Lưu',primary:true},{v:'du',l:`Đã nộp đủ ${p.ve} vé`},{v:'no',l:'Huỷ'}]:[{v:'du',l:'Đã nộp tiền',primary:true},{v:'chua',l:'Chưa nộp'},{v:'no',l:'Huỷ'}]);
+  const n=v==='du'?p.ve:v==='chua'?0:v==='luu'?num($('#askInput').value)||0:null;if(n==null)return;
+  const g2=S.guests.find(x=>x.id===id);if(g2&&setPaid(g2,n)){renderAll();const q=payOf(g2);toast(`${g2.name}: đã nộp ${q.paid}/${q.ve} vé`)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pay]');if(b){e.preventDefault();e.stopImmediatePropagation();askPaid(b.dataset.pay)}},true);
 function gInfo(g){const c=g.regId&&S.reg&&S.reg.kh&&S.reg.kh[g.regId];return c?nInfo(c)>=nVe(c):!!g.info}
 $('#regTvvF').onchange=e=>{ciF.tvv=e.target.value;renderRegList()};$('#regPhongF').onchange=e=>{ciF.phong=e.target.value;ciF.tvv='';renderRegList()};$('#regInfoF').onchange=e=>{ciF.info=e.target.value;renderRegList()};
 $('#regClrF').onclick=()=>{ciF={phong:'',tvv:'',info:''};regMode='all';renderRegList()};
@@ -1493,7 +1510,7 @@ async function removeGuest(id){const g=S.guests.find(x=>x.id===id);if(!g)return;
   const idx=S.guests.indexOf(g),prev={...g};
   if(v==='uncheck'){g.attended=false;g.at=null;save();renderAll();toast(`${g.name}: đã huỷ checkin`,()=>Object.assign(g,prev))}
   else{S.guests.splice(idx,1);if($('#dlg').open&&editId===id)$('#dlg').close();save();renderAll();toast(`Đã xoá ${g.name}`,()=>S.guests.splice(idx,0,g))}}
-document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('[data-ci]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();checkinGuest(c.dataset.ci)}});
+document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('[data-ci]');if(c&&!e.target.closest('button')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();checkinGuest(c.dataset.ci)}});
 
 /* ============ thống kê chung ============ */
 function totals(){const att=S.guests.filter(g=>g.attended);const reg=S.guests.filter(g=>g.registered).length;
@@ -1509,7 +1526,7 @@ function guestRow(g,full,i){const st=g.attended?`<button class="status ok" data-
   return `<div class="r${g.id===lastId&&!full?' new':''}" data-id="${g.id}">
    ${full?`<div class="idx t num">${i+1}</div>`:''}
    <div class="t num">${!full&&i!=null?`<b class="ord">${i+1}</b>`:''}${g.attended?hm(g.at):'—'}</div>
-   <div class="m"><b>${esc(g.name)}</b>${full?'':`<small>${g.gift?'🎁 Đã nhận quà · ':''}${esc(g.note||'')}</small>`}</div>
+   <div class="m"><b>${esc(g.name)}</b>${full?'':`<small>${g.gift?'🎁 Đã nhận quà · ':''}${esc(g.note||'')}</small>`}${payChip(g)}</div>
    <div class="tv"><span>${esc(g.tvvName||'—')}</span><small>${esc(g.group||'')}${g.tvvCode?'':' · <span style="color:var(--warn)">thiếu mã</span>'}</small></div>
    <div class="fee num">${fmt(g.fee)}</div>
    ${full?`<div class="gift">${g.gift?'🎁':''}</div><div class="note t">${esc(g.note||'')}</div>`:''}
@@ -1672,7 +1689,7 @@ function dHint(){$('#dTvvHint').textContent=dTvv?`Mã ${dTvv.code||'—'}`:(D.tv
 function openEdit(id){const g=id?S.guests.find(x=>x.id===id):null;editId=id;
   $('#dTitle').textContent=g?'Sửa thông tin khách':'Thêm khách đăng ký';$('#dDel').hidden=!g;
   D.name.value=g?.name||'';D.tvv.value=g?.tvvName||'';D.group.value=g?.group||'';D.fee.value=g?.fee??'';D.note.value=g?.note||'';
-  D.gift.checked=!!g?.gift;D.att.checked=!!g?.attended;dTvv=g?(tvvByCode(g.tvvCode)||null):null;dHint();$('#dlg').showModal();setTimeout(()=>D.name.focus(),30)}
+  D.gift.checked=!!g?.gift;D.att.checked=!!g?.attended;{const p=payOf(g);$('#dPaidWrap').hidden=!p;if(p){$('#dPaid').value=p.paid;$('#dPaid').max=p.ve;$('#dPaid').disabled=infoLocked();$('#dPaidOf').textContent=`(trên ${p.ve} vé)`}}dTvv=g?(tvvByCode(g.tvvCode)||null):null;dHint();$('#dlg').showModal();setTimeout(()=>D.name.focus(),30)}
 $('#dCancel').onclick=()=>$('#dlg').close();
 $('#dSave').onclick=()=>{const name=D.name.value.trim();if(!name)return flash(D.name,'Nhập tên khách hàng');
   const t=dTvv||matchTvvName(D.tvv.value,D.group.value);
@@ -1680,6 +1697,7 @@ $('#dSave').onclick=()=>{const name=D.name.value.trim();if(!name)return flash(D.
   let g=S.guests.find(x=>x.id===editId);
   if(!g){g={id:uid(),registered:true,attended:false,at:null};S.guests.push(g)}
   const was=g.attended;Object.assign(g,data,{attended:D.att.checked});if(g.attended&&!was)g.at=new Date().toISOString();if(!g.attended)g.at=null;
+  if(!$('#dPaidWrap').hidden&&!$('#dPaid').disabled)setPaid(g,num($('#dPaid').value)||0);
   save();$('#dlg').close();renderAll();toast('Đã lưu')};
 $('#dDel').onclick=()=>removeGuest(editId);
 
@@ -1893,7 +1911,7 @@ function trackChanges(){if(!SY||!SY.on||applying)return false;if(!snap){snap=bui
   S.guests.forEach(g=>{const k=recKey(g);if(snap.g.get(g.id)!==k){SY.pend['guests/'+g.id]=cleanRec(g);ch=true}cur.set(g.id,k)});
   snap.g.forEach((k,id)=>{if(!cur.has(id)){SY.pend['guests/'+id]=null;ch=true}});
   const ek=evKey();if(ek!==snap.e){Object.assign(SY.pend,{'info/tenHN':S.event.tenHN||'','info/phong':S.event.phong||'','info/khuVuc':S.event.khuVuc||'','info/ngayHN':S.event.ngayHN||'','info/loaiHN':S.event.loaiHN||'','info/gioHN':S.event.gioHN||''});ch=true}
-  const rk=regKey();if(rk!==snap.r){SY.pend['reg']=JSON.parse(rk);ch=true}
+  const rk=regKey();if(rk!==snap.r){for(const k in SY.pend)if(k.startsWith('reg/'))delete SY.pend[k];SY.pend['reg']=JSON.parse(rk);ch=true}
   snap={g:cur,e:ek,r:rk};if(ch){sySave();clearTimeout(flushT);flushT=setTimeout(flush,300)}return ch}
 async function flush(){if(!SY.on||!Object.keys(SY.pend).length)return;const body={...SY.pend};
   try{await fbReq('PATCH','',body);for(const k in body)if(JSON.stringify(SY.pend[k])===JSON.stringify(body[k]))delete SY.pend[k];sySave();if(syState.st==='err')setSy('ok','')}
@@ -1911,7 +1929,8 @@ function applyRemote(){if(!R)return;applying=true;
   for(const k in pend)if(k.startsWith('guests/')&&pend[k]&&!(R.guests||{})[k.slice(7)])list.push(pend[k]);
   S.guests=list;const inf=R.info||{};
   ['tenHN','phong','khuVuc','ngayHN','loaiHN','gioHN'].forEach(f=>{if(!('info/'+f in pend)&&f in inf)S.event[f]=inf[f]});
-  if(!('reg' in pend)){const rg=R.reg||{};S.reg={groups:rg.groups||{},kh:rg.kh||{},days:rg.days||{}}}
+  if(!('reg' in pend)){const rg=R.reg||{};S.reg={groups:rg.groups||{},kh:rg.kh||{},days:rg.days||{}};
+    for(const k in pend){const m=k.split('/');if(m[0]==='reg'&&(m[1]!=='kh'||S.reg.kh[m[2]]))setAt(S.reg,k.slice(4),pend[k])}}
   if(typeof syncRegToGuests==='function')syncRegToGuests();
   snap=buildSnap();save();applying=false;syState.last=new Date();if(syState.st!=='err')syState.st='ok';renderAll();renderSync()}
 /* máy bị máy 1 xoá khỏi hội nghị: tự rời ngay */
@@ -2113,7 +2132,7 @@ function grpShown(){const ph=new Map(),real=new Set();S.tvv.forEach(t=>{const k=
   const act=new Set();const mark=g=>{const p=ph.get(norm(g||''));if(p)act.add(p)};
   Object.values(S.reg.kh||{}).forEach(c=>mark(c.group));Object.values(S.reg.groups||{}).forEach(g=>{if(+g.ve||+g.dt||g.tick||Object.keys(g.tv||{}).length)mark(g.name)});
   const PHN=S.event.phong||'';return name=>{const k=norm(name||''),p=ph.get(k);if(PHN)return real.has(k)&&grpPhong(name)===PHN;return real.has(k)&&(!p||act.has(p))}}
-function dkKhList(){return Object.values(S.reg.kh||{}).sort((a,b)=>(a.at||0)-(b.at||0))}
+function dkKhList(){return Object.values(S.reg.kh||{}).filter(c=>c&&c.id).sort((a,b)=>(a.at||0)-(b.at||0))}
 function dkRows(){const m=new Map(),sh=grpShown();
   allGroups().filter(g=>sh(g.name)).forEach(g=>m.set(gkey(g.name),{key:gkey(g.name),name:g.name,ve:0,dt:0,tick:false,kh:0,info:0}));
   for(const[k,g]of Object.entries(S.reg.groups||{})){const r=m.get(k)||{key:k,name:g.name,kh:0,info:0};Object.assign(r,{name:g.name||r.name,dt:+g.dt||0});m.set(k,r)}
