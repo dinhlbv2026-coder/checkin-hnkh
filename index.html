@@ -620,9 +620,9 @@ body.ci-full .board .rr .c1 b{font-size:18px}
     <button data-v="list" data-mode="checkin">Danh sách</button>
     <button data-v="stats" data-mode="checkin">Thống kê</button>
     <button data-v="report" data-mode="checkin">Xuất báo cáo</button>
-    <button data-v="dangky" data-dk="1" data-mode="dangky">Nhóm</button>
-    <button data-v="dangky" data-dk="3" data-mode="dangky">TVV</button>
     <button data-v="dangky" data-dk="2" data-mode="dangky">Khách hàng</button>
+    <button data-v="dangky" data-dk="3" data-mode="dangky">TVV</button>
+    <button data-v="dangky" data-dk="1" data-mode="dangky">Nhóm</button>
     <button data-v="settings" data-mode="both">Cài đặt</button>
   </nav>
   <span class="saved" id="saved">Đã lưu trên máy</span>
@@ -790,10 +790,10 @@ body.ci-full .board .rr .c1 b{font-size:18px}
 <!-- ================= THEO DÕI ĐĂNG KÝ (thư ký) ================= -->
 <section class="view" id="v-dangky">
   <div class="dk-head">
-    <div><h2>Theo dõi đăng ký</h2><p class="sub">Tab Nhóm cộng từ tab TVV, tab TVV đếm từ tab Khách hàng. Bấm tên hoặc con số có gạch chân để sang tab liên quan.</p></div>
-    <div class="dk-nav"><div class="seg" id="dkTab"><button data-t="1" class="on">Nhóm</button><button data-t="3">TVV</button><button data-t="2">Khách hàng</button></div>
+    <div><h2>Theo dõi đăng ký</h2><p class="sub">Nhập ở thẻ Khách hàng, thẻ TVV tự đếm theo, thẻ Nhóm cộng từ thẻ TVV. Bấm tên hoặc con số có gạch chân để sang thẻ liên quan.</p></div>
+    <div class="dk-nav"><div class="seg" id="dkTab"><button data-t="2" class="on">Khách hàng</button><button data-t="3">TVV</button><button data-t="1">Nhóm</button></div>
       <button type="button" class="btn sm" id="dkMoreBtn" aria-pressed="false">Hiện thêm cột</button>
-      <button type="button" class="btn sm" id="dkExport" title="Một file gồm 3 sheet: Tổng theo nhóm, Tổng theo TVV, KH — nối với nhau bằng công thức">Xuất Excel 3 sheet</button>
+      <button type="button" class="btn sm" id="dkExport" title="Một file gồm 3 sheet: KH, Tổng theo TVV, Tổng theo nhóm — nối với nhau bằng công thức">Xuất Excel 3 sheet</button>
       <button type="button" class="btn sm" id="dkReport">Báo cáo ngày</button></div>
   </div>
   <div class="card pad dkstart" id="dkStart" hidden>
@@ -973,9 +973,9 @@ body.ci-full .board .rr .c1 b{font-size:18px}
   <button data-v="checkin" data-mode="checkin" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Checkin Khách Dự</button>
   <button data-v="list" data-mode="checkin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Danh sách</button>
   <button data-v="stats" data-mode="checkin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Thống kê</button>
-  <button data-v="dangky" data-dk="1" data-mode="dangky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Nhóm</button>
-  <button data-v="dangky" data-dk="3" data-mode="dangky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>TVV</button>
   <button data-v="dangky" data-dk="2" data-mode="dangky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M17 8h5M19.5 5.5v5"/></svg>Khách hàng</button>
+  <button data-v="dangky" data-dk="3" data-mode="dangky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>TVV</button>
+  <button data-v="dangky" data-dk="1" data-mode="dangky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Nhóm</button>
   <button data-v="report" data-mode="checkin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 15l3 3 3-3M12 11v7"/></svg>Báo cáo</button>
   <button data-v="settings" data-mode="both"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Cài đặt</button>
 </nav>
@@ -2067,7 +2067,7 @@ picker($('#nG'),$('#pNG'),{autoHi:false,source:groupSource,render:groupRender,on
    Tab 2 (khách) tự đếm vào nhóm ở tab 1; bấm tên nhóm ở tab 1 để xem khách nhóm đó. */
 S.reg=S.reg||{groups:{},kh:{}};S.reg.groups=S.reg.groups||{};S.reg.kh=S.reg.kh||{};
 const gkey=n=>norm(n).replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')||'khac';
-let dkTabN='1',dkFilter='',dkSel=null,dkSelTv=null,dkMore=false;try{dkMore=localStorage.getItem('hnkh-more')==='1'}catch(e){}
+let dkTabN='2',dkFilter='',dkSel=null,dkSelTv=null,dkMore=false;try{dkMore=localStorage.getItem('hnkh-more')==='1'}catch(e){}
 const NOGRP='(Chưa rõ nhóm)',NOTV='(Chưa phân TVV)';
 /* ===== 3 cấp liên kết: Khách hàng → TVV → Nhóm =====
    persons(c): mỗi người (khách chính + người đi kèm) một dòng; người có họ tên = 1 "KH có thông tin".
@@ -2402,22 +2402,22 @@ function linkBook(){const wb=new ExcelJS.Workbook(),N1='Tổng theo nhóm',N2='T
     ws.getRow(4).height=22;ws.getRow(5).height=22;return ws};
   const put=(ws,r,vals,from,bold)=>vals.forEach((v,i)=>{const x=ws.getCell(r,i+1);x.value=v===''?null:v;x.font={...FN,bold:!!bold};x.border=BD;x.alignment={vertical:'middle',horizontal:i>=from?'center':undefined};if(bold)x.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFAF2E8'}}});
   const hn=E.hnUp+(S.event.ngayHN?' — NGÀY '+dmy(S.event.ngayHN):''),sum=(c,l,res)=>f(`SUM(${c}${F0}:${c}${l})`,res),z=(l,k)=>l.reduce((a,x)=>a+x[k],0);
-  /* sheet 1 */
-  const w1=mk(N1,[24,24,20,16,22],`TỔNG THEO NHÓM ${hn}`,`Cộng tự động từ sheet “${N2}”`,['Ban','Nhóm','Số lượng TVV mời khách','Số lượng vé','Số lượng KH đã có thông tin']);
-  put(w1,3,['Tổng cộng',f(`COUNTA(B${F0}:B${L1})`,gs.length),sum('C',L1,z(gs,'ntv')),sum('D',L1,z(gs,'ve')),sum('E',L1,z(gs,'info'))],1,true);w1.getCell(3,2).numFmt='0" nhóm"';
-  gs.forEach((g,i)=>{const r=F0+i;put(w1,r,[g.ban,f(`HYPERLINK("#'${N2}'!B"&(${F0-1}+MATCH(${q(g.name)},${R2('B')},0)),${q(g.name)})`,g.name),
-    f(`COUNTIFS(${R2('B')},$B${r},${R2('C')},"?*",${R2('C')},"<>${NOTV}")`,g.ntv),f(`SUMIFS(${R2('D')},${R2('B')},$B${r})`,g.ve),f(`SUMIFS(${R2('E')},${R2('B')},$B${r})`,g.info)],2)});
-  /* sheet 2 */
+  /* sheet KH */
+  const w3=mk(N3,[24,24,34,34,12,12],`DANH SÁCH KHÁCH HÀNG ${hn}`,`Mỗi người một dòng. Đánh x vào cột Đáo hạn, HTĐP; thêm dòng mới thì ghi đúng tên Nhóm và TVV như sheet “${N2}”`,['Ban','Nhóm','TVV','Họ tên khách hàng','Đáo hạn','HTĐP']);
+  put(w3,3,['Tổng cộng','','',f(`COUNTA(D${F0}:D${L3})`,ks.length),f(`COUNTIF(E${F0}:E${L3},"x")`,ks.filter(k=>k.dh).length),f(`COUNTIF(F${F0}:F${L3},"x")`,ks.filter(k=>k.ht).length)],4,true);w3.getCell(3,4).numFmt='0" khách"';w3.getCell(3,4).alignment={horizontal:'left',vertical:'middle'};
+  ks.forEach((k,i)=>put(w3,F0+i,[k.t.ban,gn.get(k.t.gk),k.t.label,tc(k.name),k.dh?'x':'',k.ht?'x':''],4));
+  /* sheet TVV */
   const w2=mk(N2,[24,24,34,14,20,14,14],`TỔNG THEO TVV ${hn}`,`Số lượng vé nhập tay; các cột còn lại đếm tự động từ sheet “${N3}”. ĐH: đáo hạn · HTĐP: hoàn thành đóng phí`,['Ban','Nhóm','TVV','Số lượng vé','Số lượng KH có thông tin','Ghi chú số lượng',''],['','','','','','ĐH','HTĐP']);w2.mergeCells(4,6,4,7);
   const nT=tv.filter(r=>!r.rest),nmN={};nT.forEach(r=>{const k=r.label.toLocaleLowerCase('vi');nmN[k]=(nmN[k]||0)+1});
   put(w2,3,['Tổng cộng','',f(`COUNTIFS(C${F0}:C${L2},"?*",C${F0}:C${L2},"<>${NOTV}")`,nT.length),sum('D',L2,z(tv,'ve')),sum('E',L2,z(tv,'info')),sum('F',L2,z(tv,'dh')),sum('G',L2,z(tv,'ht'))],3,true);w2.getCell(3,3).numFmt='0" TVV"';w2.getCell(3,3).alignment={horizontal:'left',vertical:'middle'};
   tv.forEach((t,i)=>{const r=F0+i,cr=`${R3('B')},$B${r},${R3('C')},$C${r},${R3('D')},"?*"`;
     put(w2,r,[t.ban,gn.get(t.gk),t.info&&nmN[t.label.toLocaleLowerCase('vi')]===1?f(`HYPERLINK("#'${N3}'!C"&(${F0-1}+MATCH(${q(t.label)},${R3('C')},0)),${q(t.label)})`,t.label):t.label,t.ve,
       f(`COUNTIFS(${cr})`,t.info),f(`COUNTIFS(${cr},${R3('E')},"x")`,t.dh),f(`COUNTIFS(${cr},${R3('F')},"x")`,t.ht)],3)});
-  /* sheet 3 */
-  const w3=mk(N3,[24,24,34,34,12,12],`DANH SÁCH KHÁCH HÀNG ${hn}`,`Mỗi người một dòng. Đánh x vào cột Đáo hạn, HTĐP; thêm dòng mới thì ghi đúng tên Nhóm và TVV như sheet “${N2}”`,['Ban','Nhóm','TVV','Họ tên khách hàng','Đáo hạn','HTĐP']);
-  put(w3,3,['Tổng cộng','','',f(`COUNTA(D${F0}:D${L3})`,ks.length),f(`COUNTIF(E${F0}:E${L3},"x")`,ks.filter(k=>k.dh).length),f(`COUNTIF(F${F0}:F${L3},"x")`,ks.filter(k=>k.ht).length)],4,true);w3.getCell(3,4).numFmt='0" khách"';w3.getCell(3,4).alignment={horizontal:'left',vertical:'middle'};
-  ks.forEach((k,i)=>put(w3,F0+i,[k.t.ban,gn.get(k.t.gk),k.t.label,tc(k.name),k.dh?'x':'',k.ht?'x':''],4));
+  /* sheet nhóm */
+  const w1=mk(N1,[24,24,20,16,22],`TỔNG THEO NHÓM ${hn}`,`Cộng tự động từ sheet “${N2}”`,['Ban','Nhóm','Số lượng TVV mời khách','Số lượng vé','Số lượng KH đã có thông tin']);
+  put(w1,3,['Tổng cộng',f(`COUNTA(B${F0}:B${L1})`,gs.length),sum('C',L1,z(gs,'ntv')),sum('D',L1,z(gs,'ve')),sum('E',L1,z(gs,'info'))],1,true);w1.getCell(3,2).numFmt='0" nhóm"';
+  gs.forEach((g,i)=>{const r=F0+i;put(w1,r,[g.ban,f(`HYPERLINK("#'${N2}'!B"&(${F0-1}+MATCH(${q(g.name)},${R2('B')},0)),${q(g.name)})`,g.name),
+    f(`COUNTIFS(${R2('B')},$B${r},${R2('C')},"?*",${R2('C')},"<>${NOTV}")`,g.ntv),f(`SUMIFS(${R2('D')},${R2('B')},$B${r})`,g.ve),f(`SUMIFS(${R2('E')},${R2('B')},$B${r})`,g.info)],2)});
   [[w1,gs,'E'],[w2,tv,'G'],[w3,ks,'F']].forEach(([w,l,c])=>{if(l.length)w.autoFilter=`A5:${c}${F0-1+l.length}`});
   return wb}
 $('#dkExport').onclick=async()=>{if(!window.ExcelJS)return toast('Chưa tải được thư viện Excel — kiểm tra mạng');if(!tvRows().length)return toast('Chưa có số liệu đăng ký để xuất');
