@@ -246,6 +246,25 @@ td.up{color:var(--ok);font-weight:700}
 .compbox{border:1.5px dashed var(--peach);border-radius:14px;padding:10px 12px;margin:0;background:var(--surface-2)}
 .comprow{display:grid;grid-template-columns:22px minmax(0,1.4fr) minmax(0,1fr);gap:8px;align-items:center;margin-top:8px}
 .comprow .inp{padding:8px 10px}
+.dk-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.dk-main{margin-bottom:18px}
+#v-dangky .dkx{display:none}#v-dangky.more .dkx{display:revert}
+#v-dangky .dkt .cell.nm,#dk2Table .cell.nm{width:100%;min-width:180px;max-width:320px;padding:6px 10px;text-align:left}
+#dk2Table .cell.nm.miss{border-style:dashed}
+#dk2Table td.c,#dk2Table th.c{text-align:center}#dk2Table .xx{width:20px;height:20px;accent-color:var(--peach-2);cursor:pointer}
+#dk2Table label.xw{display:inline-grid;place-items:center;min-width:44px;min-height:36px;cursor:pointer}
+#dk2Table tr.dkc td:not(.keep){color:var(--muted)}
+.nlink{border:0;background:transparent;font:inherit;color:inherit;padding:4px 2px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.nlink:hover{color:var(--brand);text-decoration-color:currentColor}
+body.role-ht #dk1 .nlink,body.role-ht #dk1 .glink{pointer-events:none;text-decoration:none;color:inherit}
+.dkaddtv{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) minmax(0,1fr) auto;gap:12px;align-items:end;margin-bottom:18px}.dkaddtv .field{margin:0}
+.dkgrid .dkflags{grid-column:span 2;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.dkflags .toggle{height:auto;min-height:44px;padding:8px 12px;flex:0 1 auto}.comprow .cx input{width:18px;height:18px;accent-color:var(--peach-2)}#v-dangky .dkfilters{padding-top:12px}#dk2Table td:first-child,.dkt td:first-child{min-width:96px}.dkextra>summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0}.dkextra .dkgrid{margin:8px 0 0}
+.comprow .cx{grid-column:2/-1;display:flex;gap:18px;font-size:13.5px}.comprow .cx label{display:inline-flex;gap:6px;align-items:center}
+@media (max-width:760px){.dkaddtv{grid-template-columns:1fr 1fr}.dkaddtv .field:first-child{grid-column:1/-1}.dkaddtv .btn{height:44px;grid-column:1/-1}
+  #v-dangky .dk-head .sub,#v-dangky #dkTab,#v-dangky #dk2 #dkOpen{display:none}#v-dangky .dk-head{gap:10px}
+  .dk-nav{width:100%;display:grid;grid-template-columns:repeat(3,auto);gap:6px}.dk-nav .btn{padding-left:3px;padding-right:3px;white-space:nowrap;font-size:12.5px;min-width:0}
+  #v-dangky .dk-tools h3{flex:1 0 100%}#v-dangky .dk-tools .inp{flex:1 1 40%;max-width:none;min-width:0}
+  #v-dangky .dkfilters{display:grid;grid-template-columns:1fr 1fr}#v-dangky .dkfilters .lbl{display:none}#v-dangky .dkfilters .inp{width:100%;max-width:none}
+  #v-dangky table.t th br{display:none}#v-dangky table.t th,#v-dangky table.t td{padding-left:8px;padding-right:8px}#v-dangky .dkt th.n{min-width:64px}#v-dangky table.t th{font-size:11px;letter-spacing:0}#v-dangky .dkt td:first-child{min-width:64px}#v-dangky #dkTable td .tag{display:block;width:max-content;margin-left:auto}}
+#v-dangky .dkconf{margin-bottom:12px}
 .complist{font-size:12.5px;color:var(--muted);margin-top:2px}
 #ask .comprow{grid-template-columns:20px minmax(0,1fr) 130px}
 .dkstart{border:2px solid var(--sky);background:linear-gradient(135deg,var(--surface),var(--info-soft));margin-bottom:18px}
@@ -271,7 +290,7 @@ body.lg-on{overflow:hidden}
 .lg-x{border:0;background:none;color:var(--muted);font-size:22px;padding:0 14px;cursor:pointer}.lg-x:hover{color:var(--danger)}
 .lg-more{margin-top:14px}.lg-h3{font-size:15px;margin:18px 0 6px}.lg-all .lg-list{max-height:340px;overflow:auto}
 .lg-more summary{cursor:pointer;font-weight:600;font-size:14px;margin-bottom:8px}
-body.role-ht [data-dk="2"],body.role-ht #dkTab,body.role-ht #dk2,body.role-ht #dkStart,body.role-ht #exportBtn,body.role-ht [data-auto],body.role-ht #backup,body.role-ht #autoBar,body.role-ht #dkCreate,body.role-ht #fileBar,body.role-ht #guestCard,body.role-ht #orgBox,body.role-ht [data-sy="newconf"],body.role-ht [data-sy="create"]{display:none!important}
+body.role-ht [data-dk="2"],body.role-ht [data-dk="3"],body.role-ht #dk3,body.role-ht #dkExport,body.role-ht #dkTab,body.role-ht #dk2,body.role-ht #dkStart,body.role-ht #exportBtn,body.role-ht [data-auto],body.role-ht #backup,body.role-ht #autoBar,body.role-ht #dkCreate,body.role-ht #fileBar,body.role-ht #guestCard,body.role-ht #orgBox,body.role-ht [data-sy="newconf"],body.role-ht [data-sy="create"]{display:none!important}
 @media (max-width:560px){.lg-roles{grid-template-columns:1fr}.rolebtn{padding:6px 8px;font-size:12px}}
 .tnmoi{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;font-weight:600;cursor:pointer;line-height:1.3}.tnmoi input{width:18px;height:18px;accent-color:var(--peach);margin:0}
 .dkfilters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 18px 12px}
@@ -601,8 +620,9 @@ body.ci-full .board .rr .c1 b{font-size:18px}
     <button data-v="list" data-mode="checkin">Danh sách</button>
     <button data-v="stats" data-mode="checkin">Thống kê</button>
     <button data-v="report" data-mode="checkin">Xuất báo cáo</button>
+    <button data-v="dangky" data-dk="1" data-mode="dangky">Nhóm</button>
+    <button data-v="dangky" data-dk="3" data-mode="dangky">TVV</button>
     <button data-v="dangky" data-dk="2" data-mode="dangky">Khách hàng</button>
-    <button data-v="dangky" data-dk="1" data-mode="dangky">Tổng hợp</button>
     <button data-v="settings" data-mode="both">Cài đặt</button>
   </nav>
   <span class="saved" id="saved">Đã lưu trên máy</span>
@@ -770,8 +790,11 @@ body.ci-full .board .rr .c1 b{font-size:18px}
 <!-- ================= THEO DÕI ĐĂNG KÝ (thư ký) ================= -->
 <section class="view" id="v-dangky">
   <div class="dk-head">
-    <div><h2>Theo dõi đăng ký</h2><p class="sub">Thư ký theo dõi vé đăng ký, mục tiêu doanh thu và thông tin khách của từng nhóm. Đồng bộ theo mã hội nghị.</p></div>
-    <div class="seg" id="dkTab"><button data-t="2" class="on">① Khách hàng</button><button data-t="1">② Tổng hợp</button></div>
+    <div><h2>Theo dõi đăng ký</h2><p class="sub">Tab Nhóm cộng từ tab TVV, tab TVV đếm từ tab Khách hàng. Bấm tên hoặc con số có gạch chân để sang tab liên quan.</p></div>
+    <div class="dk-nav"><div class="seg" id="dkTab"><button data-t="1" class="on">Nhóm</button><button data-t="3">TVV</button><button data-t="2">Khách hàng</button></div>
+      <button type="button" class="btn sm" id="dkMoreBtn" aria-pressed="false">Hiện thêm cột</button>
+      <button type="button" class="btn sm" id="dkExport" title="Một file gồm 3 sheet: Tổng theo nhóm, Tổng theo TVV, KH — nối với nhau bằng công thức">Xuất Excel 3 sheet</button>
+      <button type="button" class="btn sm" id="dkReport">Báo cáo ngày</button></div>
   </div>
   <div class="card pad dkstart" id="dkStart" hidden>
     <h3>Bước 1 — Tạo hội nghị để có mã</h3>
@@ -783,16 +806,13 @@ body.ci-full .board .rr .c1 b{font-size:18px}
       <button type="button" class="btn" id="dkStartJoin">Tham gia</button>
     </div>
   </div>
-  <div class="card pad dkconf" id="dkConf" hidden></div>
-  <div class="card pad dkbar">
-    <label class="lbl" for="dkNgay" style="margin:0">Ngày hội nghị</label><span class="dpick"><input class="inp" id="dkNgayT" inputmode="numeric" placeholder="dd/mm/yyyy" autocomplete="off" style="max-width:140px;padding:7px 10px" title="Ngày hội nghị (dd/mm/yyyy)"><span class="dpbtn" title="Chọn trên lịch">📅<input type="date" id="dkNgay" class="dpnative" tabindex="-1" aria-label="Chọn ngày hội nghị trên lịch"></span></span>
-    <label class="lbl" for="dkGioT" style="margin:0">Giờ bắt đầu</label><input class="inp" id="dkGioT" inputmode="numeric" placeholder="hh:mm" autocomplete="off" style="max-width:86px;padding:7px 10px" title="Giờ bắt đầu hội nghị (24 giờ, VD 08:00) — 3 giờ sau sẽ khoá sửa thông tin khách">
-    <label class="lbl" for="dkPhong" style="margin:0">Phòng tổ chức</label><select class="inp" id="dkPhong" style="max-width:190px;padding:7px 10px" title="Hội nghị cấp Phòng: chỉ hiện nhóm của phòng này trong bảng và gợi ý"><option value="">Tất cả phòng</option><option value="1">Phòng PTKD 1</option><option value="2">Phòng PTKD 2</option><option value="3">Phòng PTKD 3</option></select>
-    <span id="dkLeft"></span><span id="dkLockNote"></span><span class="count" id="dkSyncNote"></span><span style="flex:1"></span>
-    <button type="button" class="btn sm" id="dkCreate" hidden>☁️ Tạo mã hội nghị để theo dõi chung</button>
-    <button type="button" class="btn primary" id="dkReport">📝 Báo cáo ngày</button>
-  </div>
   <div id="dk1">
+    <div class="card dk-main">
+      <div class="list-h dk-tools"><h3>Tổng theo nhóm <span class="gcount" id="dk1Count"></span></h3>
+        <input class="inp" id="dkQ" placeholder="Tìm Ban, nhóm…">
+        <label class="toggle"><input type="checkbox" id="dkOnly" checked> Chỉ nhóm có đăng ký</label></div>
+      <div class="scroll"><table class="t dkt" id="dkTable"></table></div>
+    </div>
     <div class="kpis" id="dkKpi"></div>
     <div class="card pad" style="margin-bottom:18px"><h3 id="dkT3">Tiến độ đăng ký theo ngày</h3><div id="dkDays"></div>
       <div class="legend"><span><i style="background:var(--sky)"></i>Tổng vé</span><span><i style="background:var(--peach)"></i>KH có thông tin</span></div></div>
@@ -801,59 +821,74 @@ body.ci-full .board .rr .c1 b{font-size:18px}
         <div class="legend"><span><i style="background:var(--peach)"></i>Đã có thông tin KH</span><span><i style="background:var(--cream-peach)"></i>Vé chưa có thông tin</span></div></div>
       <div class="card pad"><h3 id="dkT2">Mục tiêu doanh thu theo nhóm</h3><div class="hbars" id="dkChart2"></div></div>
     </div>
-    <div class="card" style="margin-top:18px">
-      <div class="list-h dk-tools"><h3>Bảng theo nhóm</h3>
-        <input class="inp" id="dkQ" placeholder="Tìm nhóm…">
-        <label class="toggle"><input type="checkbox" id="dkOnly"> Chỉ nhóm có đăng ký</label>
-        <button type="button" class="btn sm" id="dkExport" hidden>Xuất Excel</button></div>
-      <div class="scroll"><table class="t dkt" id="dkTable"></table></div>
+  </div>
+  <div id="dk3" hidden>
+    <div class="card pad dkaddtv">
+      <div class="field"><label class="lbl" for="tvT">TVV mời khách</label><input class="inp" id="tvT" placeholder="Tên hoặc mã TVV" autocomplete="off"><div class="pick" id="tvPT" hidden></div></div>
+      <div class="field"><label class="lbl" for="tvG">Nhóm</label><input class="inp" id="tvG" placeholder="Tự điền theo TVV" autocomplete="off"><div class="pick" id="tvPG" hidden></div></div>
+      <div class="field"><label class="lbl" for="tvV">Số lượng vé</label><input class="inp num" id="tvV" inputmode="numeric" placeholder="VD: 5" autocomplete="off"></div>
+      <button type="button" class="btn primary" id="tvAdd">Thêm TVV</button>
+    </div>
+    <div class="card dk-main">
+      <div class="list-h dk-tools"><h3>Tổng theo TVV <span class="gcount" id="dk3Count"></span></h3>
+        <select class="inp" id="dk3Group" aria-label="Lọc theo nhóm"></select>
+        <input class="inp" id="dk3Q" placeholder="Tìm TVV, mã, Ban…">
+        <button type="button" class="btn sm" id="dk3Clr" hidden>Xoá lọc</button></div>
+      <div class="scroll"><table class="t dkt" id="dk3Table"></table></div>
     </div>
   </div>
   <div id="dk2" hidden>
-    <div class="card pad dklaunch">
-      <div><h3>Thêm khách đăng ký</h3><p class="sub" style="margin:0">Mở khung nhập nhanh — nhập liên tục nhiều khách, TVV được giữ lại cho khách sau.</p></div>
-      <button type="button" class="btn primary" id="dkOpen">＋ Nhập khách mới</button>
-    </div>
     <button type="button" class="dkfab" id="dkFab" title="Nhập khách mới" aria-label="Nhập khách mới">＋</button>
     <div class="crys-ov" id="dkPop" hidden>
     <div class="dkform crys" role="dialog" aria-modal="true" aria-labelledby="dkPopT">
-      <div class="crys-h"><h3 id="dkPopT">✨ Nhập khách đăng ký <span class="count" id="dkPopN"></span></h3><button type="button" class="crys-x" id="dkClose" title="Đóng (Esc)" aria-label="Đóng">×</button></div>
+      <div class="crys-h"><h3 id="dkPopT">Nhập khách đăng ký <span class="count" id="dkPopN"></span></h3><button type="button" class="crys-x" id="dkClose" title="Đóng (Esc)" aria-label="Đóng">×</button></div>
       <div class="dkgrid">
         <div class="field"><label class="lbl" for="dkTn">Trưởng nhóm</label><input class="inp" id="dkTn" placeholder="Gõ tên trưởng nhóm…" autocomplete="off"><div class="pick" id="dkPT" hidden></div><div class="hint" id="dkTnHint"></div><label class="tnmoi"><input type="checkbox" id="dkTnMoi"> Trưởng nhóm mời khách</label></div>
         <div class="field" id="dkGroupWrap"><label class="lbl" for="dkGroup">Nhóm</label><input class="inp" id="dkGroup" placeholder="Gõ nhóm hoặc tự điền theo TN" autocomplete="off"><div class="pick" id="dkPG" hidden></div></div>
         <div class="field dktvv"><label class="lbl" for="dkTvv">TVV mời <span class="count">(giữ lại cho khách sau)</span></label><div class="tvv-in"><input class="inp" id="dkTvv" placeholder="Tên hoặc mã TVV" autocomplete="off"><button type="button" class="clr" id="dkTvvClr" hidden title="Xoá TVV" aria-label="Xoá TVV">×</button></div><div class="pick" id="dkPick" hidden></div><div class="hint" id="dkTvvHint"></div></div>
         <div class="field"><label class="lbl" for="dkName">Tên khách hàng <span class="count">(để trống nếu TN/TVV chỉ báo số vé)</span></label><input class="inp" id="dkName" placeholder="Họ tên khách" autocomplete="off"></div>
         <div class="field"><label class="lbl" for="dkVe">Số lượng vé <span class="count">(khách + người đi kèm)</span></label><input class="inp num" id="dkVe" type="number" min="1" step="1" value="1" inputmode="numeric"></div>
+        <div class="field dkflags"><label class="toggle" title="Khách có hợp đồng đáo hạn"><input type="checkbox" id="dkDh"> Đáo hạn</label><label class="toggle" title="Hoàn thành đóng phí"><input type="checkbox" id="dkHt"> HTĐP <span class="count">(hoàn thành đóng phí)</span></label></div>
         <div class="compbox dkwide" id="dkCompWrap" hidden>
           <div class="lbl">Người đi kèm <span class="count" id="dkCompN"></span></div>
           <div id="dkComp"></div>
         </div>
+        <details class="dkwide dkextra"><summary>Thêm nộp tiền, FYP, ghi chú</summary><div class="dkgrid">
         <div class="field"><label class="lbl" for="dkPaid">Vé đã nộp tiền</label><input class="inp num" id="dkPaid" type="number" min="0" step="1" value="0" inputmode="numeric"></div>
         <div class="field"><label class="lbl" for="dkThu">FYP dự kiến <span class="count">(triệu đồng)</span></label><input class="inp num" id="dkThu" inputmode="decimal" placeholder="VD: 25"></div>
-        <div class="field"><span class="lbl">KH có thông tin</span><label class="toggle"><input type="checkbox" id="dkInfo"> Đã có thông tin</label></div>
         <div class="field dkwide"><label class="lbl" for="dkNote">Ghi chú</label><input class="inp" id="dkNote" placeholder="Ghi chú"></div>
+        </div></details>
       </div>
       <div class="crys-f"><button type="button" class="btn" id="dkDone">Xong</button><button type="button" class="btn primary" id="dkAdd">＋ Thêm khách</button></div>
     </div>
     </div>
-    <div class="card" style="margin-top:18px">
-      <div class="list-h dk-tools"><h3>Khách đăng ký <span class="gcount" id="dk2Count"></span></h3>
+    <div class="card dk-main">
+      <div class="list-h dk-tools"><h3>Khách hàng <span class="gcount" id="dk2Count"></span></h3>
+        <button type="button" class="btn sm primary" id="dkOpen">Nhập khách mới</button>
         <select class="inp" id="dk2Group"></select>
         <input class="inp" id="dk2Q" placeholder="Tìm khách, TVV…">
-        <button type="button" class="btn sm" id="dk2Img" title="Xuất ảnh dọc danh sách đang hiển thị (theo bộ lọc)">🖼️ Xuất ảnh</button><span class="count" title="Khách đăng ký tự có trong danh sách chờ Checkin">🔗 Tự liên kết sang Checkin</span><button type="button" id="dkToCheckin" hidden></button></div>
+        <button type="button" class="btn sm" id="dk2Img" title="Xuất ảnh dọc danh sách đang hiển thị (theo bộ lọc)">Xuất ảnh</button><button type="button" id="dkToCheckin" hidden></button></div>
       <div class="dkfilters" id="dk2F">
         <span class="lbl">Lọc:</span>
-        <select class="inp" data-dkf="phong"></select>
-        <select class="inp" data-dkf="day"></select>
-        <select class="inp" data-dkf="tn"></select>
-        <select class="inp" data-dkf="tvv"></select>
-        <select class="inp" data-dkf="info"><option value="">Thông tin KH: tất cả</option><option value="co">Đã có thông tin</option><option value="chua">Chưa có thông tin</option></select>
-        <select class="inp" data-dkf="paid"><option value="">Nộp tiền: tất cả</option><option value="du">Đã nộp đủ</option><option value="mot">Nộp một phần</option><option value="chua">Chưa nộp</option></select>
-        <select class="inp" data-dkf="name"><option value="">Tên KH: tất cả</option><option value="co">Có tên KH</option><option value="chua">Chưa có tên (chỉ báo vé)</option><option value="dk">Có người đi kèm</option></select>
-        <button type="button" class="btn sm" id="dk2Clr" hidden>✕ Xoá lọc</button>
+        <select class="inp" data-dkf="tvv" aria-label="Lọc theo TVV"></select>
+        <select class="inp" data-dkf="flag" aria-label="Lọc đáo hạn, hoàn thành đóng phí"><option value="">Đáo hạn, HTĐP: tất cả</option><option value="dh">Đáo hạn</option><option value="ht">HTĐP</option><option value="ko">Chưa đánh dấu</option></select>
+        <select class="inp" data-dkf="name" aria-label="Lọc theo họ tên"><option value="">Họ tên: tất cả</option><option value="co">Đã có họ tên</option><option value="chua">Chưa có họ tên</option></select>
+        <select class="inp dkx" data-dkf="phong"></select>
+        <select class="inp dkx" data-dkf="day"></select>
+        <select class="inp dkx" data-dkf="tn"></select>
+        <select class="inp dkx" data-dkf="paid"><option value="">Nộp tiền: tất cả</option><option value="du">Đã nộp đủ</option><option value="mot">Nộp một phần</option><option value="chua">Chưa nộp</option></select>
+        <button type="button" class="btn sm" id="dk2Clr" hidden>Xoá lọc</button>
       </div>
       <div class="scroll"><table class="t" id="dk2Table"></table></div>
     </div>
+  </div>
+  <div class="card pad dkconf" id="dkConf" hidden></div>
+  <div class="card pad dkbar">
+    <label class="lbl" for="dkNgay" style="margin:0">Ngày hội nghị</label><span class="dpick"><input class="inp" id="dkNgayT" inputmode="numeric" placeholder="dd/mm/yyyy" autocomplete="off" style="max-width:140px;padding:7px 10px" title="Ngày hội nghị (dd/mm/yyyy)"><span class="dpbtn" title="Chọn trên lịch">📅<input type="date" id="dkNgay" class="dpnative" tabindex="-1" aria-label="Chọn ngày hội nghị trên lịch"></span></span>
+    <label class="lbl" for="dkGioT" style="margin:0">Giờ bắt đầu</label><input class="inp" id="dkGioT" inputmode="numeric" placeholder="hh:mm" autocomplete="off" style="max-width:86px;padding:7px 10px" title="Giờ bắt đầu hội nghị (24 giờ, VD 08:00) — 3 giờ sau sẽ khoá sửa thông tin khách">
+    <label class="lbl" for="dkPhong" style="margin:0">Phòng tổ chức</label><select class="inp" id="dkPhong" style="max-width:190px;padding:7px 10px" title="Hội nghị cấp Phòng: chỉ hiện nhóm của phòng này trong bảng và gợi ý"><option value="">Tất cả phòng</option><option value="1">Phòng PTKD 1</option><option value="2">Phòng PTKD 2</option><option value="3">Phòng PTKD 3</option></select>
+    <span id="dkLeft"></span><span id="dkLockNote"></span><span class="count" id="dkSyncNote"></span><span style="flex:1"></span>
+    <button type="button" class="btn sm" id="dkCreate" hidden>☁️ Tạo mã hội nghị để theo dõi chung</button>
   </div>
 </section>
 
@@ -938,8 +973,9 @@ body.ci-full .board .rr .c1 b{font-size:18px}
   <button data-v="checkin" data-mode="checkin" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Checkin Khách Dự</button>
   <button data-v="list" data-mode="checkin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Danh sách</button>
   <button data-v="stats" data-mode="checkin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Thống kê</button>
+  <button data-v="dangky" data-dk="1" data-mode="dangky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Nhóm</button>
+  <button data-v="dangky" data-dk="3" data-mode="dangky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>TVV</button>
   <button data-v="dangky" data-dk="2" data-mode="dangky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M17 8h5M19.5 5.5v5"/></svg>Khách hàng</button>
-  <button data-v="dangky" data-dk="1" data-mode="dangky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Tổng hợp</button>
   <button data-v="report" data-mode="checkin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 15l3 3 3-3M12 11v7"/></svg>Báo cáo</button>
   <button data-v="settings" data-mode="both"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Cài đặt</button>
 </nav>
@@ -1254,7 +1290,7 @@ $('#regMoreBtn').onclick=()=>{const f=$('#regFilters'),o=f.hidden;f.hidden=!o;$(
 $('#regToggle').onclick=()=>{S.listCollapsed=!S.listCollapsed;save();renderRegList()};
 /* ===== lọc + xuất danh sách khách bên Checkin ===== */
 var ciF={phong:'',tvv:'',info:''},ciLastList=[];
-function gInfo(g){const c=g.regId&&S.reg&&S.reg.kh&&S.reg.kh[g.regId];return c?!!c.info:!!g.info}
+function gInfo(g){const c=g.regId&&S.reg&&S.reg.kh&&S.reg.kh[g.regId];return c?nInfo(c)>=nVe(c):!!g.info}
 $('#regTvvF').onchange=e=>{ciF.tvv=e.target.value;renderRegList()};$('#regPhongF').onchange=e=>{ciF.phong=e.target.value;ciF.tvv='';renderRegList()};$('#regInfoF').onchange=e=>{ciF.info=e.target.value;renderRegList()};
 $('#regClrF').onclick=()=>{ciF={phong:'',tvv:'',info:''};regMode='all';renderRegList()};
 var ciExtra=[];
@@ -1764,12 +1800,12 @@ function addRegSheet(wb,sheetName,hiDay){
   ws.addRow(H).eachCell(c=>{c.font={...FN,bold:true};c.border=BD;c.alignment={horizontal:'center',vertical:'middle',wrapText:true};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFDE3C8'}}});
   let tt=0,ve=0,thu=0,nkh=0,ndk=0,nvt=0,co=0,den=0,paid=0;const meta=[];
   const row=(vals,blk,key,hi)=>{const r=ws.addRow(vals);r.eachCell({includeEmpty:true},x=>{x.font=FN;x.border=BD;x.alignment={vertical:'middle',wrapText:true};if(hi)x.fill=HI});meta.push({r:r.number,blk,key});return r};
-  list.forEach(({c,tn,tv},bi)=>{const g=c.name&&S.guests.find(x=>x.regId===c.id),v=Math.max(1,+c.ve||1),checked=g&&g.attended?'Có — '+hm(g.at):'Chưa',info=c.info?'Có':'Không',pd=Math.min(v,+c.paid||0);
-    const cd=codeOf(c.tvvName,c.group,c.tvvCode),ph=PH_LBL(grpPhong(c.group)),key=[c.group||'',tn,tv,ph],dd=c.at?dmy(atDay(c.at)):'',hh=atHM(c.at),hi=!!hiDay&&atDay(c.at)===hiDay;thu+=+c.thu||0;paid+=pd;ve+=v;if(c.info)co+=v;if(g&&g.attended)den+=v;
+  list.forEach(({c,tn,tv},bi)=>{const g=c.name&&S.guests.find(x=>x.regId===c.id),v=Math.max(1,+c.ve||1),checked=g&&g.attended?'Có — '+hm(g.at):'Chưa',info=c.name?'Có':'Không',pd=Math.min(v,+c.paid||0);
+    const cd=codeOf(c.tvvName,c.group,c.tvvCode),ph=PH_LBL(grpPhong(c.group)),key=[c.group||'',tn,tv,ph],dd=c.at?dmy(atDay(c.at)):'',hh=atHM(c.at),hi=!!hiDay&&atDay(c.at)===hiDay;thu+=+c.thu||0;paid+=pd;ve+=v;co+=nInfo(c);if(g&&g.attended)den+=v;
     if(!c.name){nvt+=v;row([++tt,dd,hh,`(Chưa có thông tin KH — ${v} vé)`,`Vé do TVV ${tv} báo`,v,ph,c.group||'',tn,tv,cd,info,'',pd,+c.thu||null,c.note||''],bi,key,hi).getCell(C.name).font={...FN,italic:true};return}
     nkh++;row([++tt,dd,hh,tc(c.name),v>1?`Khách đăng ký (${v} vé)`:'Khách đăng ký',1,ph,c.group||'',tn,tv,cd,info,checked,pd,+c.thu||null,c.note||''],bi,key,hi);
     for(let i=0;i<v-1;i++){const d=(c.dk||[])[i]||{};ndk++;
-      row([++tt,dd,hh,d.name?tc(d.name):`(Người đi kèm ${i+1} của ${tc(c.name)} — chưa có tên)`,`Đi kèm của ${tc(c.name)}${d.qh?' — '+d.qh:''}`,1,ph,c.group||'',tn,tv,cd,info,checked,'','',''],bi,key,hi)}});
+      row([++tt,dd,hh,d.name?tc(d.name):`(Người đi kèm ${i+1} của ${tc(c.name)} — chưa có tên)`,`Đi kèm của ${tc(c.name)}${d.qh?' — '+d.qh:''}`,1,ph,c.group||'',tn,tv,cd,d.name?'Có':'Không',checked,'','',''],bi,key,hi)}});
   /* gộp ô: các ô chung của một lượt đăng ký; nhóm / trưởng nhóm / TVV khi trùng liền nhau */
   const merge=(col,same)=>{let i=0;while(i<meta.length){let j=i;while(j+1<meta.length&&same(meta[i],meta[j+1]))j++;
       if(j>i){ws.mergeCells(meta[i].r,col,meta[j].r,col);ws.getCell(meta[i].r,col).alignment={vertical:'middle',horizontal:[C.day,C.hm,C.info,C.ci,C.paid].includes(col)?'center':undefined,wrapText:true}}i=j+1}};
@@ -1778,7 +1814,7 @@ function addRegSheet(wb,sheetName,hiDay){
   merge(C.tn,(a,b)=>a.key[0]===b.key[0]&&a.key[1]===b.key[1]);
   merge(C.tvv,(a,b)=>a.key[0]===b.key[0]&&a.key[2]===b.key[2]);
   merge(C.code,(a,b)=>a.key[0]===b.key[0]&&a.key[2]===b.key[2]);
-  [C.day,C.hm,C.info,C.ci,C.paid,C.thu,C.note].forEach(col=>merge(col,(a,b)=>a.blk===b.blk));
+  [C.day,C.hm,C.ci,C.paid,C.thu,C.note].forEach(col=>merge(col,(a,b)=>a.blk===b.blk));
   const tr=ws.addRow(['','','',`Tổng cộng: ${ve} khách`,`${nkh} khách đăng ký + ${ndk} người đi kèm${nvt?' + '+nvt+' vé chưa có thông tin':''}`,ve,'','','','','',`${co} có thông tin`,`${den} đã đến`,paid,thu,'']);
   tr.eachCell({includeEmpty:true},x=>{x.font={...FN,bold:true};x.border=BD;x.alignment={vertical:'middle',wrapText:true}});
   fixNum(ws.getColumn(C.thu));[C.tt,C.day,C.hm,C.ve,C.info,C.ci,C.paid].forEach(n=>ws.getColumn(n).alignment={horizontal:'center',vertical:'middle'})}
@@ -2031,7 +2067,34 @@ picker($('#nG'),$('#pNG'),{autoHi:false,source:groupSource,render:groupRender,on
    Tab 2 (khách) tự đếm vào nhóm ở tab 1; bấm tên nhóm ở tab 1 để xem khách nhóm đó. */
 S.reg=S.reg||{groups:{},kh:{}};S.reg.groups=S.reg.groups||{};S.reg.kh=S.reg.kh||{};
 const gkey=n=>norm(n).replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')||'khac';
-let dkTabN='2',dkFilter='',dkSel=null;
+let dkTabN='1',dkFilter='',dkSel=null,dkSelTv=null,dkMore=false;try{dkMore=localStorage.getItem('hnkh-more')==='1'}catch(e){}
+const NOGRP='(Chưa rõ nhóm)',NOTV='(Chưa phân TVV)';
+/* ===== 3 cấp liên kết: Khách hàng → TVV → Nhóm =====
+   persons(c): mỗi người (khách chính + người đi kèm) một dòng; người có họ tên = 1 "KH có thông tin".
+   Số vé nhập tay của TVV lưu trong nhóm: S.reg.groups[khoá].tv[khoá TVV]={name,code,ve} — nằm trong nhóm để máy chạy bản cũ không ghi mất khi đồng bộ.
+   Chưa nhập tay thì số vé = tổng vé các lượt khách của TVV. Nhóm từng báo số vé chung nhiều hơn tổng TVV → phần dư là dòng "(Chưa phân TVV)". */
+function nVe(c){return Math.max(1,+c.ve||1)}
+function persons(c){const v=nVe(c),o=[{c,i:0,name:c.name||'',dh:!!c.dh,ht:!!c.ht}];if(c.name)for(let i=1;i<v;i++){const d=(c.dk||[])[i-1]||{};o.push({c,i,name:d.name||'',qh:d.qh||'',dh:!!d.dh,ht:!!d.ht})}return o}
+function nInfo(c){return persons(c).filter(p=>p.name).length}
+var _bn=null,_bnN=-1,_cd=null;
+function tvIndex(){if(_bn&&_bnN===S.tvv.length)return;_bn=new Map();_cd=new Map();_bnN=S.tvv.length;S.tvv.forEach(t=>{const g=norm(t.group),k=g+'|'+norm(t.name);if(t.ban&&!_bn.has(g))_bn.set(g,t.ban);if(t.code&&!_cd.has(k))_cd.set(k,t.code)})}
+function banOf(g){tvIndex();return _bn.get(norm(g||''))||''}
+function tvCode(name,group,code){if(code)return code;tvIndex();return _cd.get(norm(group||'')+'|'+norm(name||''))||''}
+function tvKey(name,group,code){const c=tvCode(name,group,code);return gkey(group||NOGRP)+'__'+(c?gkey(c):gkey(name||'?'))}
+const khTv=c=>tvKey(c.tvvName,c.group,c.tvvCode);
+function tvRows(){const m=new Map(),R0=(name,group,code)=>{const key=tvKey(name,group,code);let r=m.get(key);if(!r){r={key,name:tc(name||'(Chưa rõ TVV)'),group:group||NOGRP,gk:gkey(group||NOGRP),code:tvCode(name,group,code),ban:banOf(group),veM:0,kh:0,info:0,dh:0,ht:0,paid:0,thu:0};m.set(key,r)}return r};
+  const G=S.reg.groups||{};for(const g of Object.values(G))for(const t of Object.values((g&&g.tv)||{}))if(t&&+t.ve)R0(t.name,g.name,t.code).veM=+t.ve;
+  dkKhList().forEach(c=>{const r=R0(c.tvvName,c.group,c.tvvCode),v=nVe(c);r.kh+=v;r.paid+=Math.min(v,+c.paid||0);r.thu+=+c.thu||0;persons(c).forEach(p=>{if(p.name){r.info++;if(p.dh)r.dh++;if(p.ht)r.ht++}})});
+  const sum={},same={};m.forEach(r=>{r.ve=r.veM||r.kh;sum[r.gk]=(sum[r.gk]||0)+r.ve;const k=r.gk+'|'+norm(r.name);(same[k]=same[k]||[]).push(r);r.label=r.name});
+  Object.values(same).forEach(l=>{if(l.length>1)l.forEach(r=>{r.label=r.name+(r.code?` (${r.code})`:' (chưa có mã)')})});
+  for(const[k,g]of Object.entries(G)){const d=(+g.ve||0)-(sum[k]||0);if(d>0)m.set(k+'__rest',{key:k+'__rest',rest:true,name:NOTV,label:NOTV,group:g.name||NOGRP,gk:k,code:'',ban:banOf(g.name),veM:d,ve:d,kh:0,info:0,dh:0,ht:0,paid:0,thu:0})}
+  return[...m.values()].sort((a,b)=>banCmp(a,b)||(!!a.rest-!!b.rest)||a.name.localeCompare(b.name,'vi'))}
+function banCmp(a,b){return(!a.ban-!b.ban)||a.ban.localeCompare(b.ban,'vi')||String(a.group||a.name).localeCompare(String(b.group||b.name),'vi')}
+function tvSet(key,v){const r=tvRows().find(x=>x.key===key);if(!r)return;tvPut(r,v)}
+function tvPut(r,v){v=Math.max(0,Math.round(v||0));const gk=gkey(r.group),g=S.reg.groups[gk]||{name:r.group,ve:0,dt:0,tick:false};
+  if(r.rest){const sum=tvRows().filter(x=>x.gk===gk&&!x.rest).reduce((a,x)=>a+x.ve,0);g.ve=v?sum+v:0}
+  else{const o={};for(const[k,t]of Object.entries(g.tv||{}))if(t&&tvKey(t.name,g.name||r.group,t.code)!==r.key)o[k]=t;if(v)o[r.key]={name:r.name,code:r.code||'',ve:v};g.tv=o}
+  S.reg.groups[gk]=g;regSnapshot();save()}
 /* ===== cấp Phòng: nhóm → Phòng (theo danh sách TVV; ưu tiên phòng của trưởng nhóm) ===== */
 const PH_KEY=v=>{const m=String(v||'').match(/PTKD\s*(\d+)/i);return m?m[1]:String(v||'').trim()};
 const PH_LBL=k=>!k?'(Chưa rõ phòng)':/^\d+$/.test(k)?'Phòng PTKD '+k:k;
@@ -2047,23 +2110,28 @@ function phGroupLines(gs,fn){const P=g=>grpPhong(g.name)||'';const ks=[...new Se
 /* danh sách TVV toàn công ty: chỉ liệt kê nhóm (kể cả nhóm 0 vé) thuộc phòng đã có đăng ký hoặc đã đặt chỉ tiêu */
 function grpShown(){const ph=new Map(),real=new Set();S.tvv.forEach(t=>{const k=norm(t.group);if(!t.nb)real.add(k);if(t.phong&&!ph.has(k))ph.set(k,t.phong)});
   const act=new Set();const mark=g=>{const p=ph.get(norm(g||''));if(p)act.add(p)};
-  Object.values(S.reg.kh||{}).forEach(c=>mark(c.group));Object.values(S.reg.groups||{}).forEach(g=>{if(+g.ve||+g.dt||g.tick)mark(g.name)});
+  Object.values(S.reg.kh||{}).forEach(c=>mark(c.group));Object.values(S.reg.groups||{}).forEach(g=>{if(+g.ve||+g.dt||g.tick||Object.keys(g.tv||{}).length)mark(g.name)});
   const PHN=S.event.phong||'';return name=>{const k=norm(name||''),p=ph.get(k);if(PHN)return real.has(k)&&grpPhong(name)===PHN;return real.has(k)&&(!p||act.has(p))}}
 function dkKhList(){return Object.values(S.reg.kh||{}).sort((a,b)=>(a.at||0)-(b.at||0))}
 function dkRows(){const m=new Map(),sh=grpShown();
   allGroups().filter(g=>sh(g.name)).forEach(g=>m.set(gkey(g.name),{key:gkey(g.name),name:g.name,ve:0,dt:0,tick:false,kh:0,info:0}));
-  for(const[k,g]of Object.entries(S.reg.groups||{})){const r=m.get(k)||{key:k,name:g.name,kh:0,info:0};Object.assign(r,{name:g.name||r.name,veM:+g.ve||0,dt:+g.dt||0,tick:!!g.tick});m.set(k,r)}
-  dkKhList().forEach(c=>{const k=gkey(c.group||'(Chưa rõ nhóm)');if(!m.has(k))m.set(k,{key:k,name:c.group||'(Chưa rõ nhóm)',ve:0,dt:0,tick:false,kh:0,info:0});const r=m.get(k);const v=Math.max(1,+c.ve||1);r.kh+=v;r.paid=(r.paid||0)+Math.min(v,+c.paid||0);r.nkh=(r.nkh||0)+1;r.thu=(r.thu||0)+(+c.thu||0);if(c.info)r.info+=v});
-  m.forEach(r=>{r.thu=r.thu||0;r.paid=r.paid||0;r.tn=tnOf(r.name)});
-  m.forEach(r=>{r.veM=r.veM||0;r.ve=r.veM||r.kh||0;r.tick=r.ve>0&&r.info>=r.ve});
+  for(const[k,g]of Object.entries(S.reg.groups||{})){const r=m.get(k)||{key:k,name:g.name,kh:0,info:0};Object.assign(r,{name:g.name||r.name,dt:+g.dt||0});m.set(k,r)}
+  m.forEach(r=>Object.assign(r,{ve:0,kh:0,info:0,ntv:0,paid:0,thu:0,nkh:0,dt:r.dt||0}));
+  dkKhList().forEach(c=>{const k=gkey(c.group||NOGRP);if(m.has(k))m.get(k).nkh++});
+  tvRows().forEach(t=>{let r=m.get(t.gk);if(!r)m.set(t.gk,r={key:t.gk,name:t.group,ve:0,dt:0,kh:0,info:0,ntv:0,paid:0,thu:0,nkh:0});if(!t.rest)r.ntv++;r.ve+=t.ve;r.kh+=t.kh;r.info+=t.info;r.paid+=t.paid;r.thu+=t.thu});
+  m.forEach(r=>{r.ban=banOf(r.name);r.tn=tnOf(r.name);r.tick=r.ve>0&&r.info>=r.ve});
   return[...m.values()].sort((a,b)=>(b.ve-a.ve)||a.name.localeCompare(b.name,'vi'))}
 function dkSetGroup(key,name,patch){const g=S.reg.groups[key]||{name,ve:0,dt:0,tick:false};Object.assign(g,{name},patch);S.reg.groups[key]=g;regSnapshot();save();renderReg()}
-function renderReg(){if(view!=='dangky')return;renderDkTop();if(dkTabN==='1')renderDays();
-  $$('#dkTab button').forEach(b=>b.classList.toggle('on',b.dataset.t===dkTabN));$('#dk1').hidden=dkTabN!=='1';$('#dk2').hidden=dkTabN!=='2';
-  const rows=dkRows(),act=rows.filter(r=>r.ve||r.dt||r.kh||r.thu),T={ve:0,dt:0,thu:0,info:0,kh:0,tick:0,paid:0};
-  act.forEach(r=>{T.paid+=r.paid||0;T.ve+=r.ve;T.dt+=r.dt;T.thu+=r.thu||0;T.info+=r.info;T.kh+=r.kh;if(r.tick)T.tick++});
+function dkGo(t,f){dkTabN=t;if(f)f();renderReg();updNav()}
+const xTh=(dh,ht)=>`<th class="${dh}" title="Khách có hợp đồng đáo hạn">Đáo hạn</th><th class="${ht}" title="Hoàn thành đóng phí"><abbr title="Hoàn thành đóng phí" style="text-decoration:none">HTĐP</abbr></th>`;
+const lackTag=(i,v)=>!v&&!i?'':i<v?` <span class="tag ${i?'wait':'gray'}">thiếu ${v-i}</span>`:i>v?` <span class="tag warn" title="Số khách có họ tên nhiều hơn số vé — kiểm tra lại số vé nhập tay">vượt ${i-v} vé</span>`:' <span class="tag ok">đủ</span>';
+function renderReg(){if(view!=='dangky')return;renderDkTop();
+  $('#v-dangky').classList.toggle('more',dkMore);$('#dkMoreBtn').textContent=dkMore?'Ẩn bớt cột':'Hiện thêm cột';$('#dkMoreBtn').setAttribute('aria-pressed',dkMore);
+  $$('#dkTab button').forEach(b=>b.classList.toggle('on',b.dataset.t===dkTabN));['1','2','3'].forEach(t=>$('#dk'+t).hidden=dkTabN!==t);
+  const rows=dkRows(),act=rows.filter(r=>r.ve||r.dt||r.kh||r.thu),T={ve:0,dt:0,thu:0,info:0,kh:0,tick:0,paid:0,ntv:0};
+  act.forEach(r=>{T.paid+=r.paid;T.ve+=r.ve;T.dt+=r.dt;T.thu+=r.thu;T.info+=r.info;T.kh+=r.kh;T.ntv+=r.ntv;if(r.tick)T.tick++});
   const pct=T.ve?Math.round(T.info/T.ve*100):0;
-  if(dkTabN==='1'){
+  if(dkTabN==='1'){renderDays();
     $('#dkKpi').innerHTML=`<div class="card kpi hero"><small>Tổng vé đăng ký</small><b class="num">${fmt(T.ve)||0}</b><div class="bar"><i style="width:${Math.min(100,pct)}%"></i></div></div>
       <div class="card kpi"><small>FYP dự kiến / mục tiêu doanh thu</small><b class="num">${fmt(T.thu)||0}<em> / ${fmt(T.dt)||0} tr.đ${T.dt?' · '+Math.round(T.thu/T.dt*100)+'%':''}</em></b></div>
       <div class="card kpi"><small>Vé đã có thông tin KH</small><b class="num">${T.info}<em> / ${T.ve} vé · ${pct}%</em></b></div>
@@ -2071,53 +2139,61 @@ function renderReg(){if(view!=='dangky')return;renderDkTop();if(dkTabN==='1')ren
       <div class="card kpi"><small>Nhóm đã đủ thông tin</small><b class="num">${T.tick}<em> / ${act.length} nhóm</em></b></div>`;
     const chartRows=act.filter(r=>r.ve||r.info).slice(0,18),mx=Math.max(1,...chartRows.map(r=>Math.max(r.ve,r.info)));
     const top=chartRows[0];$('#dkT1').textContent=top?`Vé đăng ký theo nhóm — ${top.name} dẫn đầu với ${top.ve} vé`:'Vé đăng ký theo nhóm';
-    $('#dkChart').innerHTML=chartRows.length?chartRows.map(r=>`<div class="hb" title="${esc(r.name)}: ${r.ve} vé, ${r.info} KH có thông tin"><span class="t" data-g="${esc(r.key)}">${esc(r.name)}</span><div class="track"><i class="fill ve" data-w="${Math.max(r.ve,r.info)/mx*100}"></i><i class="fill inf" data-w="${Math.min(r.info,Math.max(r.ve,r.info))/mx*100}"></i></div><span class="val num">${r.info}/${r.ve}</span></div>`).join(''):'<div class="none">Chưa có nhóm nào nhập số vé. Nhập ở bảng bên dưới.</div>';
+    $('#dkChart').innerHTML=chartRows.length?chartRows.map(r=>`<div class="hb" title="${esc(r.name)}: ${r.ve} vé, ${r.info} KH có thông tin"><span class="t" data-g="${esc(r.key)}">${esc(r.name)}</span><div class="track"><i class="fill ve" data-w="${Math.max(r.ve,r.info)/mx*100}"></i><i class="fill inf" data-w="${Math.min(r.info,Math.max(r.ve,r.info))/mx*100}"></i></div><span class="val num">${r.info}/${r.ve}</span></div>`).join(''):'<div class="none">Chưa có nhóm nào nhập số vé. Nhập số vé ở tab TVV.</div>';
     const dtRows=act.filter(r=>r.dt||r.thu).sort((a,b)=>(b.dt||b.thu)-(a.dt||a.thu)).slice(0,18),mx2=Math.max(1,...dtRows.map(r=>Math.max(r.dt,r.thu)));
     $('#dkT2').textContent=dtRows.length?`FYP dự kiến so với mục tiêu — đạt ${fmt(T.thu)||0}/${fmt(T.dt)||0} triệu đồng${T.dt?' ('+Math.round(T.thu/T.dt*100)+'%)':''}`:'FYP dự kiến so với mục tiêu doanh thu';
     $('#dkChart2').innerHTML=dtRows.length?dtRows.map(r=>`<div class="hb" title="${esc(r.name)}: FYP dự kiến ${fmt(r.thu)||0} / mục tiêu ${fmt(r.dt)||0} triệu đồng"><span class="t">${esc(r.name)}</span><div class="track"><i class="fill dtg" data-w="${r.dt/mx2*100}"></i><i class="fill dt" data-w="${r.thu/mx2*100}"></i></div><span class="val num">${fmt(r.thu)||0}/${fmt(r.dt)||0}</span></div>`).join('')+'<div class="legend"><span><i style="background:var(--sky)"></i>FYP dự kiến</span><span><i style="background:color-mix(in srgb,var(--sky) 25%,var(--surface-2))"></i>Mục tiêu</span></div>':'<div class="none">Chưa có mục tiêu doanh thu hay FYP dự kiến.</div>';
     requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#dk1 .fill').forEach(f=>f.style.width=f.dataset.w+'%')));
-    const ae=document.activeElement,keep=ae&&ae.dataset&&ae.dataset.f?[ae.dataset.k,ae.dataset.f]:null;
-    const q=norm($('#dkQ').value),only=$('#dkOnly').checked;
-    const show=rows.filter(r=>(!only||r.ve||r.dt||r.kh)&&(!q||norm(r.name).includes(q)));
-    $('#dkTable').innerHTML=`<thead><tr><th>Tên nhóm</th><th>Trưởng nhóm</th><th class="n">Số vé đăng ký</th><th class="n">Vé đã nộp tiền</th><th class="n">Mục tiêu doanh thu<br><small>(triệu đ)</small></th><th class="n">FYP dự kiến<br><small>(triệu đ)</small></th><th class="n">Đạt</th><th class="n">Vé có thông tin KH</th><th>Đã có thông tin KH</th></tr></thead>
-      <tbody>${show.map(r=>`<tr class="${dkSel===r.key?'sel':''}${r.ve&&!r.tick?' warnrow':''}"><td><button type="button" class="glink" data-g="${esc(r.key)}" title="Xem khách của nhóm ở tab ②">${esc(r.name)} ›</button></td><td>${esc(r.tn||'—')}</td>
-        <td class="n"><input class="inp num cell" inputmode="numeric" data-k="${esc(r.key)}" data-n="${esc(r.name)}" data-f="ve" value="${r.veM||''}" placeholder="${r.kh||0}" title="${r.veM?'Số vé nhóm báo':'Để trống = tự lấy tổng vé khách ở tab ② ('+(r.kh||0)+')'}"></td><td class="n num">${r.paid||0}${r.ve?' / '+r.ve:''}</td>
-        <td class="n"><input class="inp num cell" inputmode="decimal" data-k="${esc(r.key)}" data-n="${esc(r.name)}" data-f="dt" value="${r.dt||''}" placeholder="0"></td>
-        <td class="n num">${fmt(r.thu)||0}</td><td class="n num">${r.dt?`<span class="tag ${r.thu>=r.dt?'ok':'wait'}">${Math.round(r.thu/r.dt*100)}%</span>`:'—'}</td>
-        <td class="n num"><span class="mini-prog"><i style="width:${r.ve?Math.min(100,r.info/r.ve*100):0}%"></i></span>${r.info}${r.ve?' / '+r.ve:''}</td>
-        <td>${!r.ve?'<span class="count">—</span>':r.info>=r.ve?'<span class="tag ok">✓ Đủ thông tin</span>':r.info>0?`<span class="tag wait">Thiếu ${r.ve-r.info} vé</span>`:'<span class="tag gray">Chưa có</span>'}</td></tr>`).join('')}</tbody>
-      <tfoot><tr><td>Tổng cộng (${act.length} nhóm)</td><td></td><td class="n num">${fmt(T.ve)||0}</td><td class="n num">${T.paid} / ${T.ve}</td><td class="n num">${fmt(T.dt)||0}</td><td class="n num">${fmt(T.thu)||0}</td><td class="n num">${T.dt?Math.round(T.thu/T.dt*100)+'%':'—'}</td><td class="n num">${T.info} / ${T.ve}</td><td>${T.tick} nhóm đã có</td></tr></tfoot>`;
-    if(keep){const el=document.querySelector(`#dkTable [data-k="${keep[0]}"][data-f="${keep[1]}"]`);if(el&&el.type!=='checkbox')el.focus()}}
+    const q=norm($('#dkQ').value),only=$('#dkOnly').checked,k=x=>esc(x.key);
+    const show=rows.filter(r=>(!only||r.ve||r.dt||r.kh||r.key===dkSel)&&(!q||norm(r.name+' '+r.ban+' '+r.tn).includes(q))).sort((a,b)=>banCmp(a,b));
+    $('#dk1Count').textContent=`${act.filter(r=>r.ve||r.kh).length} nhóm · ${T.ntv} TVV · ${T.info}/${T.ve} vé có thông tin`;
+    $('#dkTable').innerHTML=show.length?`<thead><tr><th>Ban</th><th>Nhóm</th><th class="n">Số lượng TVV <br>mời khách</th><th class="n">Số lượng vé</th><th class="n">KH đã có <br>thông tin</th><th class="dkx">Trưởng nhóm</th><th class="n dkx">Vé đã nộp tiền</th><th class="n dkx">Mục tiêu doanh thu<br><small>(triệu đ)</small></th><th class="n dkx">FYP dự kiến<br><small>(triệu đ)</small></th><th class="n dkx">Đạt</th></tr></thead>
+      <tbody>${show.map(r=>`<tr class="${dkSel===r.key?'sel':''}"><td>${esc(r.ban||'—')}</td><td><button type="button" class="glink" data-to3="${k(r)}" title="Xem TVV của nhóm">${esc(r.name)}</button></td>
+        <td class="n num"><button type="button" class="nlink" data-to3="${k(r)}" title="Xem TVV của nhóm">${r.ntv}</button></td><td class="n num"><b>${r.ve}</b></td>
+        <td class="n num"><button type="button" class="nlink" data-to2="${k(r)}" title="Xem khách của nhóm">${r.info}</button>${lackTag(r.info,r.ve)}</td>
+        <td class="dkx">${esc(r.tn||'—')}</td><td class="n num dkx">${r.paid} / ${r.ve}</td>
+        <td class="n dkx"><input class="inp num cell" inputmode="decimal" data-k="${k(r)}" data-n="${esc(r.name)}" data-f="dt" data-nav="dt:${k(r)}" value="${r.dt||''}" placeholder="0"></td>
+        <td class="n num dkx">${fmt(r.thu)||0}</td><td class="n num dkx">${r.dt?Math.round(r.thu/r.dt*100)+'%':'—'}</td></tr>`).join('')}</tbody>
+      <tfoot><tr><td>Tổng cộng</td><td>${act.filter(r=>r.ve||r.kh).length} nhóm</td><td class="n num">${T.ntv}</td><td class="n num">${T.ve}</td><td class="n num">${T.info}</td><td class="dkx"></td><td class="n num dkx">${T.paid} / ${T.ve}</td><td class="n num dkx">${fmt(T.dt)||0}</td><td class="n num dkx">${fmt(T.thu)||0}</td><td class="n num dkx">${T.dt?Math.round(T.thu/T.dt*100)+'%':'—'}</td></tr></tfoot>`
+      :`<tbody><tr><td class="none">${q?'Không có nhóm nào khớp.':'Chưa có nhóm nào đăng ký. Sang tab TVV nhập số vé, hoặc tab Khách hàng nhập khách.'}</td></tr></tbody>`}
+  else if(dkTabN==='3'){
+    const all=tvRows(),gs=rows.filter(r=>r.ve||r.kh||r.key===dkFilter).sort((a,b)=>a.name.localeCompare(b.name,'vi')),q=norm($('#dk3Q').value);
+    $('#dk3Group').innerHTML='<option value="">Tất cả nhóm</option>'+gs.map(r=>`<option value="${esc(r.key)}"${r.key===dkFilter?' selected':''}>${esc(r.name)} (${r.ntv} TVV)</option>`).join('');$('#dk3Group').classList.toggle('on',!!dkFilter);$('#dk3Clr').hidden=!(dkFilter||q);
+    const show=all.filter(r=>(!dkFilter||r.gk===dkFilter)&&(!q||norm(r.name+' '+r.code+' '+r.ban+' '+r.group).includes(q))),z=f=>show.reduce((a,r)=>a+r[f],0),nt=show.filter(r=>!r.rest).length;
+    $('#dk3Count').textContent=`${nt} TVV · ${z('info')}/${z('ve')} vé có thông tin`;
+    $('#dk3Table').innerHTML=show.length?`<thead><tr><th rowspan="2">Ban</th><th rowspan="2">Nhóm</th><th rowspan="2">TVV</th><th class="n" rowspan="2">Số lượng vé<br><small>(nhập tay)</small></th><th class="n" rowspan="2">Số lượng KH <br>có thông tin</th><th colspan="2" style="text-align:center">Ghi chú số lượng</th><th class="n dkx" rowspan="2">Vé đã nộp tiền</th><th class="n dkx" rowspan="2">FYP dự kiến<br><small>(triệu đ)</small></th></tr><tr>${xTh('n','n')}</tr></thead>
+      <tbody>${show.map(r=>{const K=esc(r.key),num=(v,f)=>v?`<button type="button" class="nlink" data-totv="${K}" data-fl="${f}" title="Xem khách">${v}</button>`:'0';return`<tr class="${dkSelTv===r.key?'sel':''}"><td>${esc(r.ban||'—')}</td><td><button type="button" class="glink" data-g1="${esc(r.gk)}" title="Xem nhóm ở tab Nhóm">${esc(r.group)}</button></td>
+        <td>${r.rest?`<i class="count" title="Số vé nhóm đã báo chung, chưa chia cho TVV nào. Nhập vé cho TVV thì số này tự giảm.">${esc(r.label)}</i>`:`<button type="button" class="glink" data-totv="${K}" title="Xem khách của TVV">${esc(r.label)}</button>`}</td>
+        <td class="n"><input class="inp num cell" inputmode="numeric" data-tvve="${K}" data-nav="tv:${K}" value="${r.veM||''}" placeholder="${r.kh||0}" aria-label="Số vé của ${esc(r.label)}" title="${r.veM?'Số vé nhập tay. Xoá trống để tự lấy theo khách đã nhập ('+r.kh+')':'Đang lấy theo khách đã nhập. Gõ số để nhập tay'}"></td>
+        <td class="n num">${r.rest?'—':num(r.info,'')+lackTag(r.info,r.ve)}</td><td class="n num">${r.rest?'—':num(r.dh,'dh')}</td><td class="n num">${r.rest?'—':num(r.ht,'ht')}</td><td class="n num dkx">${r.paid} / ${r.ve}</td><td class="n num dkx">${fmt(r.thu)||0}</td></tr>`}).join('')}</tbody>
+      <tfoot><tr><td>Tổng cộng</td><td></td><td>${nt} TVV</td><td class="n num">${z('ve')}</td><td class="n num">${z('info')}</td><td class="n num">${z('dh')}</td><td class="n num">${z('ht')}</td><td class="n num dkx">${z('paid')} / ${z('ve')}</td><td class="n num dkx">${fmt(z('thu'))||0}</td></tr></tfoot>`
+      :`<tbody><tr><td class="none">${dkFilter||q?'Không có TVV nào khớp bộ lọc.':'Chưa có TVV nào. Chọn TVV và nhập số vé ở khung phía trên.'}</td></tr></tbody>`}
   else{
-    const sel=$('#dk2Group'),cur=dkFilter;sel.innerHTML='<option value="">Tất cả nhóm</option>'+rows.filter(r=>r.kh||r.ve).map(r=>`<option value="${esc(r.key)}"${r.key===cur?' selected':''}>${esc(r.name)} (${r.kh})</option>`).join('');
-    const q=norm($('#dk2Q').value);let list=dkKhList();if(cur)list=list.filter(c=>gkey(c.group||'(Chưa rõ nhóm)')===cur);
-    if(q)list=list.filter(c=>(norm(c.name)+' '+norm(c.tvvName)+' '+norm(c.note)+' '+norm(tnOf(c.group))).includes(q));
-    /* bộ lọc thêm: trưởng nhóm, TVV, thông tin KH, nộp tiền, tên KH */
-    const base=list,opt=(sel,l,all)=>{const el=document.querySelector(`[data-dkf="${sel}"]`);const cur=dkF[sel];if(cur&&!l.some(x=>x[0]===cur))l.unshift([cur,cur,0]);
-      el.innerHTML=`<option value="">${all}</option>`+l.map(([v,t,n])=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(t)}${n?' ('+n+')':''}</option>`).join('');el.classList.toggle('on',!!cur)};
+    const sel=$('#dk2Group'),cur=dkFilter;sel.innerHTML='<option value="">Tất cả nhóm</option>'+rows.filter(r=>r.kh||r.ve||r.key===cur).sort((a,b)=>a.name.localeCompare(b.name,'vi')).map(r=>`<option value="${esc(r.key)}"${r.key===cur?' selected':''}>${esc(r.name)} (${r.info})</option>`).join('');sel.classList.toggle('on',!!cur);
+    const q=norm($('#dk2Q').value);let list=dkKhList();if(cur)list=list.filter(c=>gkey(c.group||NOGRP)===cur);
+    const base=list,opt=(sel,l,all)=>{const el=document.querySelector(`[data-dkf="${sel}"]`),cv=dkF[sel];
+      if(cv&&!l.some(x=>x[0]===cv)){const t=sel==='tvv'&&tvRows().find(x=>x.key===cv);l.unshift([cv,t?t.label:cv,0])}
+      el.innerHTML=`<option value="">${all}</option>`+l.map(([v,t,n])=>`<option value="${esc(v)}"${v===cv?' selected':''}>${esc(t)}${n?' ('+n+')':''}</option>`).join('');el.classList.toggle('on',!!cv)};
     const cnt=f=>{const m=new Map();base.forEach(c=>{const k=f(c);if(k)m.set(k,(m.get(k)||0)+1)});return[...m.entries()].sort((a,b)=>a[0].localeCompare(b[0],'vi')).map(([k,n])=>[k,k,n])};
-    {const m=new Map();base.forEach(c=>{const k=atDay(c.at);if(k)m.set(k,(m.get(k)||0)+1)});opt('day',[...m.entries()].sort((a,b)=>b[0].localeCompare(a[0])).map(([k,n])=>[k,'Nhập ngày '+dmy(k)+(k===today()?' (hôm nay)':''),n]),'Ngày nhập: tất cả')}
-    if(dkF.day)list=list.filter(c=>atDay(c.at)===dkF.day);
-    opt('phong',cnt(c=>grpPhong(c.group)).sort((a,b)=>phSort(a[0],b[0])).map(([k,,n])=>[k,PH_LBL(k),n]),'Phòng: tất cả');if(dkF.phong)list=list.filter(c=>grpPhong(c.group)===dkF.phong);
-    opt('tn',cnt(c=>tnOf(c.group)),'Trưởng nhóm: tất cả');
-    const tvvOpts=cnt(c=>dkF.tn&&tnOf(c.group)!==dkF.tn?'':tc(c.tvvName||''));opt('tvv',tvvOpts.map(x=>[...x]),'TVV mời: tất cả');
-    const hSel=(k,l,cv,all)=>{if(cv&&!l.some(x=>x[0]===cv))l=[[cv,cv,0],...l];return`<select class="inp hfil${cv?' on':''}" data-dkh="${k}" title="Lọc theo ${all}"><option value="">▾ Tất cả</option>${l.map(([v,t,n])=>`<option value="${esc(v)}"${v===cv?' selected':''}>${esc(t)}${n?' ('+n+')':''}</option>`).join('')}</select>`};
-    const grpOpts=rows.filter(r=>r.kh||r.ve).map(r=>[r.key,r.name,r.kh]);
-    ['info','paid','name'].forEach(k=>{const el=document.querySelector(`[data-dkf="${k}"]`);el.value=dkF[k]||'';el.classList.toggle('on',!!dkF[k])});
-    const vv0=c=>Math.max(1,+c.ve||1),pd0=c=>Math.min(vv0(c),+c.paid||0);
-    if(dkF.tn)list=list.filter(c=>tnOf(c.group)===dkF.tn);
-    if(dkF.tvv)list=list.filter(c=>tc(c.tvvName||'')===dkF.tvv);
-    if(dkF.info)list=list.filter(c=>dkF.info==='co'?c.info:!c.info);
-    if(dkF.paid)list=list.filter(c=>dkF.paid==='du'?pd0(c)>=vv0(c):dkF.paid==='mot'?pd0(c)>0&&pd0(c)<vv0(c):pd0(c)===0);
-    if(dkF.name)list=list.filter(c=>dkF.name==='co'?!!c.name:dkF.name==='chua'?!c.name:!!c.name&&vv0(c)>1);
-    $('#dk2Clr').hidden=!(dkF.phong||dkF.day||dkF.tn||dkF.tvv||dkF.info||dkF.paid||dkF.name||cur||q);
-    dkLastList=list;const vv=c=>Math.max(1,+c.ve||1),tv=list.reduce((x,c)=>x+vv(c),0),inf=list.filter(c=>c.info).reduce((x,c)=>x+vv(c),0);const th=list.reduce((x,c)=>x+(+c.thu||0),0),pd=list.reduce((x,c)=>x+Math.min(vv(c),+c.paid||0),0);$('#dk2Count').textContent=`${list.filter(c=>c.name).length} khách · ${tv} vé · ${pd} vé đã nộp tiền · ${inf} vé có thông tin · FYP dự kiến ${fmt(th)||0} tr.đ`;
-    $('#dk2Table').innerHTML=list.length?`<thead><tr><th class="n">TT</th><th class="n">Ngày giờ<br><small>nhập</small></th><th>Tên KH</th><th class="n">Số vé</th><th class="n">Đã nộp<br><small>tiền</small></th><th class="n">FYP dự kiến<br><small>(triệu đ)</small></th><th>TVV mời${hSel('tvv',tvvOpts,dkF.tvv,'TVV mời')}</th><th>Nhóm${hSel('grp',grpOpts,cur,'nhóm')}</th><th>KH có thông tin</th><th>Ghi chú</th><th></th></tr></thead><tbody>${list.map((c,i)=>`<tr>
-      <td class="n num">${i+1}</td><td class="n"><span class="dpick"><input class="inp cell atcell" inputmode="numeric" data-khat="${esc(c.id)}" value="${c.at?dmy(atDay(c.at))+' '+atHM(c.at):''}" placeholder="dd/mm/yyyy hh:mm" title="Sửa ngày giờ nhập (dd/mm/yyyy hh:mm)"><span class="dpbtn sm" title="Chọn trên lịch">📅<input type="datetime-local" class="dpnative" tabindex="-1" data-khatn="${esc(c.id)}" value="${c.at?atDay(c.at)+'T'+atHM(c.at):''}" aria-label="Chọn ngày giờ nhập trên lịch"></span></span></td><td>${c.name?`<b>${esc(c.name)}</b>`:`<input class="inp cell" data-khname="${esc(c.id)}" placeholder="Chưa có tên KH — nhập tên">`}${c.name&&(+c.ve||1)>1?`<div class="complist">${compText(c)||`+${(+c.ve)-1} người đi kèm`} <button type="button" class="glink" data-khdk="${esc(c.id)}">✎ Sửa người đi kèm</button></div>`:''}</td><td class="n"><input class="inp num cell ve" type="number" min="1" data-khv="${esc(c.id)}" value="${Math.max(1,+c.ve||1)}"></td><td class="n"><input class="inp num cell ve" type="number" min="0" max="${Math.max(1,+c.ve||1)}" data-khpaid="${esc(c.id)}" value="${+c.paid||0}"></td><td class="n"><input class="inp num cell thu" inputmode="decimal" data-khthu="${esc(c.id)}" value="${c.thu||''}" placeholder="0"></td><td>${esc(c.tvvName||'—')}</td>
-      <td><button type="button" class="glink" data-g1="${esc(gkey(c.group||'(Chưa rõ nhóm)'))}" title="Xem nhóm ở tab ①">${esc(c.group||'—')}</button>${tnOf(c.group)?`<div class="complist">TN: ${esc(tnOf(c.group))}</div>`:''}</td>
-      <td><label class="tick"><input type="checkbox" data-kh="${esc(c.id)}" ${c.info?'checked':''}> <span>${c.info?'Có':'Chưa'}</span></label></td>
-      <td><input class="inp cell note" data-khn="${esc(c.id)}" value="${esc(c.note||'')}" placeholder="—"></td>
-      <td><button type="button" class="mini del" data-khdel="${esc(c.id)}" title="Xoá khách">${TRASH}</button></td></tr>`).join('')}</tbody>`:'<tbody><tr><td class="none">Chưa có khách. Thêm khách ở khung phía trên.</td></tr></tbody>'}}
+    opt('tvv',tvRows().filter(r=>!r.rest&&(r.kh||r.key===dkF.tvv)&&(!cur||r.gk===cur)).sort((a,b)=>a.label.localeCompare(b.label,'vi')).map(r=>[r.key,r.label,r.info]),'TVV: tất cả');
+    opt('day',cnt(c=>atDay(c.at)).reverse().map(([k,,n])=>[k,'Nhập ngày '+dmy(k)+(k===today()?' (hôm nay)':''),n]),'Ngày nhập: tất cả');
+    opt('phong',cnt(c=>grpPhong(c.group)).sort((a,b)=>phSort(a[0],b[0])).map(([k,,n])=>[k,PH_LBL(k),n]),'Phòng: tất cả');opt('tn',cnt(c=>tnOf(c.group)),'Trưởng nhóm: tất cả');
+    ['flag','paid','name'].forEach(k=>{const el=document.querySelector(`[data-dkf="${k}"]`);el.value=dkF[k]||'';el.classList.toggle('on',!!dkF[k])});
+    const pd0=c=>Math.min(nVe(c),+c.paid||0);
+    if(dkF.day)list=list.filter(c=>atDay(c.at)===dkF.day);if(dkF.phong)list=list.filter(c=>grpPhong(c.group)===dkF.phong);if(dkF.tn)list=list.filter(c=>tnOf(c.group)===dkF.tn);if(dkF.tvv)list=list.filter(c=>khTv(c)===dkF.tvv);
+    if(dkF.paid)list=list.filter(c=>dkF.paid==='du'?pd0(c)>=nVe(c):dkF.paid==='mot'?pd0(c)>0&&pd0(c)<nVe(c):pd0(c)===0);
+    const lb=new Map(tvRows().map(r=>[r.key,r.label]));
+    list=list.map(c=>({c,ban:banOf(c.group),group:c.group||NOGRP,tk:khTv(c)})).sort((a,b)=>banCmp(a,b)||String(a.c.tvvName).localeCompare(String(b.c.tvvName),'vi')||(a.c.at||0)-(b.c.at||0));
+    const ps=list.flatMap(x=>persons(x.c).map(p=>({...x,...p}))).filter(p=>(!q||norm([p.name,p.c.tvvName,p.group,p.ban,p.c.note,tnOf(p.c.group)].join(' ')).includes(q))
+      &&(!dkF.flag||(dkF.flag==='ko'?p.name&&!p.dh&&!p.ht:p.name&&p[dkF.flag]))&&(!dkF.name||(dkF.name==='co')===!!p.name));
+    $('#dk2Clr').hidden=!(Object.values(dkF).some(Boolean)||cur||q);
+    dkLastList=[...new Set(ps.map(p=>p.c))];const nm=ps.filter(p=>p.name).length,mi=ps.reduce((a,p)=>a+(p.name?0:p.i?1:nVe(p.c)),0);
+    $('#dk2Count').textContent=`${nm} khách có họ tên${mi?` · ${mi} vé chưa có tên`:''} · ${ps.filter(p=>p.name&&p.dh).length} ĐH · ${ps.filter(p=>p.name&&p.ht).length} HTĐP`;
+    $('#dk2Table').innerHTML=ps.length?`<thead><tr><th>Ban</th><th>Nhóm</th><th>TVV</th><th>Họ tên khách hàng</th>${xTh('c','c')}<th class="n dkx">Số vé</th><th class="n dkx">Đã nộp<br><small>tiền</small></th><th class="n dkx">FYP dự kiến<br><small>(triệu đ)</small></th><th class="dkx">Trưởng nhóm</th><th class="dkx">Ghi chú</th><th class="dkx">Ngày giờ nhập</th><th></th></tr></thead><tbody>${ps.map(p=>{const c=p.c,I=esc(c.id),v=nVe(c),x=(f,l)=>`<td class="c keep"><label class="xw"><input type="checkbox" class="xx" data-pf="${f}" data-pid="${I}" data-pi="${p.i}"${p[f]?' checked':''}${p.name?'':' disabled'} aria-label="${l} — ${esc(p.name||'chưa có tên')}"></label></td>`;
+      return`<tr class="${p.i?'dkc':''}"><td>${esc(p.ban||'—')}</td><td><button type="button" class="glink" data-g1="${esc(gkey(p.group))}" title="Xem nhóm ở tab Nhóm">${esc(p.group)}</button></td><td><button type="button" class="glink" data-t3="${esc(p.tk)}" title="Xem TVV ở tab TVV">${esc(lb.get(p.tk)||c.tvvName||'—')}</button></td>
+      <td class="keep"><input class="inp cell nm${p.name?'':' miss'}" data-pn="${I}" data-pi="${p.i}" data-nav="kh:${I}:${p.i}" value="${esc(p.name)}" placeholder="${p.i?'Chưa có tên người đi kèm':v>1?v+' vé chưa có tên — nhập khách chính':'Chưa có tên — nhập họ tên'}" autocomplete="off">${p.i?`<div class="complist">Đi cùng ${esc(c.name)}${p.qh?' · '+esc(p.qh):''}</div>`:''}</td>${x('dh','Đáo hạn')}${x('ht','Hoàn thành đóng phí')}
+      ${p.i?'<td class="dkx" colspan="6"></td>':`<td class="n dkx"><input class="inp num cell ve" type="number" min="1" data-khv="${I}" value="${v}">${c.name&&v>1?`<div class="complist"><button type="button" class="glink" data-khdk="${I}">Sửa người đi kèm</button></div>`:''}</td><td class="n dkx"><input class="inp num cell ve" type="number" min="0" max="${v}" data-khpaid="${I}" value="${+c.paid||0}"></td><td class="n dkx"><input class="inp num cell thu" inputmode="decimal" data-khthu="${I}" value="${c.thu||''}" placeholder="0"></td><td class="dkx">${esc(tnOf(c.group)||'—')}</td><td class="dkx"><input class="inp cell note" data-khn="${I}" value="${esc(c.note||'')}" placeholder="—"></td><td class="dkx"><span class="dpick"><input class="inp cell atcell" inputmode="numeric" data-khat="${I}" value="${c.at?dmy(atDay(c.at))+' '+atHM(c.at):''}" placeholder="dd/mm/yyyy hh:mm" title="Sửa ngày giờ nhập (dd/mm/yyyy hh:mm)"></span></td>`}
+      <td><button type="button" class="mini del" data-khdel="${I}" data-pi="${p.i}" title="${p.i?'Xoá người đi kèm':'Xoá khách'}" aria-label="Xoá ${esc(p.name||'dòng chưa có tên')}">${TRASH}</button></td></tr>`}).join('')}</tbody>`:`<tbody><tr><td class="none">${dkF.tvv||cur||q?'Chưa có khách nào theo bộ lọc này.':'Chưa có khách. Bấm “Nhập khách mới” ở phía trên.'}</td></tr></tbody>`}}
 
 /* ============ ảnh dọc danh sách khách đăng ký (theo bộ lọc đang chọn) ============ */
 var dkLastList=dkLastList||[];
@@ -2128,7 +2204,7 @@ function dkFilterText(){const o=[];if(ROLE==='ht')return o;const g=$('#dk2Group'
 async function listImages(list,full){const MN=n=>full?tc(n):maskName(n);try{await document.fonts.ready;await document.fonts.load('700 30px "Be Vietnam Pro"');await document.fonts.load('400 30px "Be Vietnam Pro"')}catch(e){}
   const W=1080,P=56,F='"Be Vietnam Pro",-apple-system,"Segoe UI",Roboto,Arial,sans-serif',C={bg:'#FAF2E8',card:'#FFFFFF',ink:'#3A2A21',mu:'#8C7363',line:'#F1E0CE',br:'#D9663D',ok:'#1E8A62',cp:'#FDE3C8',alt:'#FFF8F1'},E=EV();
   const vv=c=>Math.max(1,+c.ve||1),pd=c=>Math.min(vv(c),+c.paid||0);
-  const T={kh:list.filter(c=>c.name).length,ve:list.reduce((a,c)=>a+vv(c),0),pd:list.reduce((a,c)=>a+pd(c),0),inf:list.filter(c=>c.info).reduce((a,c)=>a+vv(c),0),thu:list.reduce((a,c)=>a+(+c.thu||0),0)};
+  const T={kh:list.filter(c=>c.name).length,ve:list.reduce((a,c)=>a+vv(c),0),pd:list.reduce((a,c)=>a+pd(c),0),inf:list.reduce((a,c)=>a+nInfo(c),0),thu:list.reduce((a,c)=>a+(+c.thu||0),0)};
   const filt=dkFilterText(),PER=20,pages=Math.max(1,Math.ceil(list.length/PER)),[lb,l30]=await Promise.all([rptImg(RPT_LOGO.bvl),rptImg(RPT_LOGO.y30)]),out=[];
   for(let pg=0;pg<pages;pg++){const part=list.slice(pg*PER,(pg+1)*PER);
     const cv=document.createElement('canvas');cv.width=W;cv.height=Math.min(30000,900+part.length*130);const g=cv.getContext('2d');
@@ -2157,7 +2233,7 @@ async function listImages(list,full){const MN=n=>full?tc(n):maskName(n);try{awai
       txt(`${vv(c)} vé`,W-P-24,ry+40,700,28,C.br,'right');
       const meta=[c.at?atHM(c.at)+' '+dmy(atDay(c.at)).slice(0,5):'',c.tvvName?'TVV '+tc(c.tvvName):'',c.group||''].filter(Boolean).join(' · ');
       txt(fit(meta,620,400,22),P+84,ry+72,400,22,C.mu);
-      const st=`${pd(c)>=vv(c)?'Đã nộp đủ':pd(c)?'Nộp '+pd(c)+'/'+vv(c):'Chưa nộp'} · ${c.info?'Có TT':'Chưa TT'}`;txt(st,W-P-24,ry+72,600,22,pd(c)>=vv(c)&&c.info?C.ok:C.mu,'right');
+      const st=`${pd(c)>=vv(c)?'Đã nộp đủ':pd(c)?'Nộp '+pd(c)+'/'+vv(c):'Chưa nộp'} · Có TT ${nInfo(c)}/${vv(c)}`;txt(st,W-P-24,ry+72,600,22,pd(c)>=vv(c)&&nInfo(c)>=vv(c)?C.ok:C.mu,'right');
       if(r.dk)txt(fit('Đi kèm: '+r.dk,W-2*P-110,400,22),P+84,ry+102,400,22,C.ink);
       ry+=r.h});
     if(!rows.length)txt('Không có khách nào theo bộ lọc này',W/2,y+60,500,26,C.mu,'center');
@@ -2175,24 +2251,46 @@ async function shareListImages(lst){if(!Array.isArray(lst)){renderReg();lst=null
   else if(v==='dl')files.forEach((f,i)=>setTimeout(()=>download(f,f.name),i*700));setTimeout(()=>urls.forEach(u=>URL.revokeObjectURL(u)),60000)}
 $('#dk2Img').onclick=()=>shareListImages();
 /* lọc danh sách khách đăng ký */
-var dkF={phong:'',day:'',tn:'',tvv:'',info:'',paid:'',name:''};
-document.addEventListener('change',e=>{const h=e.target.dataset&&e.target.dataset.dkh;if(h){if(h==='grp')dkFilter=e.target.value;else dkF.tvv=e.target.value;renderReg();return}});
+var DKF0={phong:'',day:'',tn:'',tvv:'',flag:'',paid:'',name:''},dkF={...DKF0};
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.dkf;if(!k)return;dkF[k]=e.target.value;if(k==='tn')dkF.tvv='';renderReg()});
-$('#dk2Clr').onclick=()=>{dkF={phong:'',day:'',tn:'',tvv:'',info:'',paid:'',name:''};dkFilter='';$('#dk2Q').value='';renderReg()};
+$('#dk2Clr').onclick=()=>{dkF={...DKF0};dkFilter='';$('#dk2Q').value='';renderReg()};
 /* chuyển tab, liên kết 2 tab */
 $$('#dkTab button').forEach(b=>b.onclick=()=>{dkTabN=b.dataset.t;renderReg();updNav()});
-$('#dkQ').oninput=renderReg;$('#dkOnly').onchange=renderReg;$('#dk2Q').oninput=renderReg;$('#dk2Group').onchange=e=>{dkFilter=e.target.value;renderReg()};
+$('#dkQ').oninput=renderReg;$('#dkOnly').onchange=renderReg;$('#dk2Q').oninput=renderReg;$('#dk2Group').onchange=e=>{dkFilter=e.target.value;dkF.tvv='';renderReg()};
+$('#dk3Q').oninput=renderReg;$('#dk3Group').onchange=e=>{dkFilter=e.target.value;renderReg()};$('#dk3Clr').onclick=()=>{dkFilter='';$('#dk3Q').value='';renderReg()};
+$('#dkMoreBtn').onclick=()=>{dkMore=!dkMore;try{localStorage.setItem('hnkh-more',dkMore?'1':'0')}catch(e){}if(!dkMore)Object.assign(dkF,{phong:'',day:'',tn:'',paid:''});renderReg()};
+const dkShow=t=>setTimeout(()=>$(t+' tr.sel')?.scrollIntoView({block:'center',behavior:'smooth'}),60);
 document.addEventListener('click',async e=>{
-  const g=e.target.closest('#dkTable .glink, #dkChart .t');if(g){dkFilter=g.dataset.g;dkTabN='2';renderReg();updNav();window.scrollTo({top:0,behavior:'smooth'});return}
-  const g1=e.target.closest('[data-g1]');if(g1){dkSel=g1.dataset.g1;dkTabN='1';$('#dkQ').value='';renderReg();updNav();setTimeout(()=>$('#dkTable tr.sel')?.scrollIntoView({block:'center',behavior:'smooth'}),60);return}
-  const d=e.target.closest('[data-khdel]');if(d){const c=S.reg.kh[d.dataset.khdel];if(c&&await okAsk('Xoá khách đăng ký',`Xoá <b>${esc(c.name||(c.ve+' vé chưa có tên KH'))}</b> (TVV ${esc(c.tvvName||'—')}) khỏi danh sách đăng ký?`,'Xoá')){delete S.reg.kh[c.id];regSnapshot();save();renderReg();toast('Đã xoá '+(c.name||'vé chưa có tên'))}}});
+  if(!e.target.closest('#v-dangky'))return;
+  const g3=e.target.closest('[data-to3]');if(g3){dkGo('3',()=>{dkFilter=g3.dataset.to3;dkSelTv=null;$('#dk3Q').value=''});window.scrollTo({top:0});return}
+  const g2=e.target.closest('[data-to2]')||e.target.closest('#dkChart .t');if(g2){if(ROLE==='ht')return;dkGo('2',()=>{dkFilter=g2.dataset.to2||g2.dataset.g;dkF={...DKF0};$('#dk2Q').value=''});window.scrollTo({top:0});return}
+  const tv=e.target.closest('[data-totv]');if(tv){const r=tvRows().find(x=>x.key===tv.dataset.totv);if(r)dkGo('2',()=>{dkFilter=r.gk;dkF={...DKF0,tvv:r.key,flag:tv.dataset.fl||''};$('#dk2Q').value=''});window.scrollTo({top:0});return}
+  const g1=e.target.closest('[data-g1]');if(g1){dkGo('1',()=>{dkSel=g1.dataset.g1;$('#dkQ').value=''});dkShow('#dkTable');return}
+  const t3=e.target.closest('[data-t3]');if(t3){dkGo('3',()=>{dkSelTv=t3.dataset.t3;dkFilter='';$('#dk3Q').value=''});dkShow('#dk3Table');return}
+  const d=e.target.closest('[data-khdel]');if(d){const c=S.reg.kh[d.dataset.khdel],pi=+d.dataset.pi||0;if(!c)return;
+    if(pi){const nm=((c.dk||[])[pi-1]||{}).name;if(!await okAsk('Xoá người đi kèm',`Xoá <b>${esc(nm||'người đi kèm chưa có tên')}</b> khỏi lượt của ${esc(c.name)}? Lượt này còn ${nVe(c)-1} vé.`,'Xoá'))return;
+      c.dk=(c.dk||[]).filter((_,i)=>i!==pi-1);c.ve=nVe(c)-1;c.paid=Math.min(c.ve,+c.paid||0)}
+    else{const n=nVe(c)-1;if(!await okAsk('Xoá khách đăng ký',`Xoá <b>${esc(c.name||(c.ve+' vé chưa có tên KH'))}</b> (TVV ${esc(c.tvvName||'—')}) khỏi danh sách đăng ký?${c.name&&n?` <b>${n} người đi kèm</b> cũng bị xoá.`:''}`,'Xoá'))return;delete S.reg.kh[c.id]}
+    regSnapshot();save();renderReg();toast('Đã xoá')}});
+/* gõ trong bảng: Enter / Tab lưu rồi xuống ô kế; đang gõ dở thì hoãn vẽ lại để không mất chữ */
+var dkPend=false;
+const navOf=a=>a&&a.dataset&&a.dataset.nav&&a.closest('#v-dangky')?a:null;
+document.addEventListener('change',e=>{const a=navOf(e.target);if(a)a.defaultValue=a.value},true);
+document.addEventListener('focusout',e=>{if(navOf(e.target)&&dkPend)setTimeout(()=>{if(dkPend&&!navOf(document.activeElement)){dkPend=false;renderReg()}},260)});
+document.addEventListener('keydown',e=>{const a=navOf(e.target);if(!a||e.isComposing||(e.key!=='Enter'&&e.key!=='Tab'))return;
+  const l=$$('#v-dangky [data-nav]').filter(x=>x.offsetParent&&!x.disabled),n=l[l.indexOf(a)+(e.shiftKey?-1:1)];if(!n&&e.key==='Tab')return;e.preventDefault();
+  const id=n?n.dataset.nav:'';a.blur();const el=id&&$$('#v-dangky [data-nav]').find(x=>x.dataset.nav===id);if(el){el.focus();el.select()}});
 document.addEventListener('change',e=>{const t=e.target;
   if(t.matches('#dkTable [data-f]')){const f=t.dataset.f;dkSetGroup(t.dataset.k,t.dataset.n,{[f]:f==='tick'?t.checked:(num(t.value)||0)});return}
-  if(t.matches('[data-kh]')){const c=S.reg.kh[t.dataset.kh];if(c){c.info=t.checked;regSnapshot();save();renderReg()}return}
+  if(t.matches('[data-tvve]')){tvSet(t.dataset.tvve,num(t.value));renderReg();return}
+  if(t.matches('[data-pf]')){const c=S.reg.kh[t.dataset.pid],i=+t.dataset.pi,o=c&&(i?(c.dk||[])[i-1]:c);if(o){o[t.dataset.pf]=t.checked;regSnapshot();save();renderReg()}return}
+  if(t.matches('[data-pn]')){const c=S.reg.kh[t.dataset.pn],i=+t.dataset.pi,v=tc(t.value);if(!c)return;
+    if(!i){if(!v&&c.name){t.value=t.defaultValue=c.name;return toast('Tên khách chính không để trống. Muốn bỏ khách thì bấm nút xoá')}c.name=v;c.info=!!v}
+    else{c.dk=Array.from({length:nVe(c)-1},(_,k)=>(c.dk||[])[k]||{name:'',qh:''});c.dk[i-1].name=v}
+    regSnapshot();save();renderReg();return}
   if(t.matches('[data-khthu]')){const c=S.reg.kh[t.dataset.khthu];if(c){c.thu=num(t.value)||0;regSnapshot();save();renderReg()}return}
   if(t.matches('[data-khv]')){const c=S.reg.kh[t.dataset.khv];if(c){const old=Math.max(1,+c.ve||1);c.ve=Math.max(1,Math.round(num(t.value)||1));c.dk=(c.dk||[]).slice(0,c.ve-1);regSnapshot();save();renderReg();if(c.ve>old)editComp(c.id)}return}
   if(t.matches('[data-khpaid]')){const c=S.reg.kh[t.dataset.khpaid];if(c){c.paid=Math.min(Math.max(1,+c.ve||1),Math.max(0,Math.round(num(t.value)||0)));regSnapshot();save();renderReg()}return}
-  if(t.matches('[data-khname]')){const c=S.reg.kh[t.dataset.khname];const v=tc(t.value);if(c&&v){c.name=v;regSnapshot();save();renderReg();toast('Đã ghi tên '+v)}return}
   if(t.matches('[data-khat],[data-khatn]')){const c=S.reg.kh[t.dataset.khat||t.dataset.khatn];let m=null;
     if(t.dataset.khatn){const x=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(t.value||'');if(x)m=[0,x[1],x[2],x[3],x[4],x[5]]}
     else{const r=parseDMY(t.value);if(r){const o=c&&c.at?VN(c.at):VN();m=[0,r.iso.slice(0,4),r.iso.slice(5,7),r.iso.slice(8,10),r.h??pad2(o.getHours()),r.mi??pad2(o.getMinutes())]}else if(c){t.value=c.at?dmy(atDay(c.at))+' '+atHM(c.at):'';return toast('Ngày giờ theo dạng dd/mm/yyyy hh:mm, VD: 11/11/2026 08:30')}}
@@ -2248,14 +2346,16 @@ async function dkAdd(){const name=tc($('#dkName').value);
   const paid=Math.min(ve,Math.max(0,Math.round(num($('#dkPaid').value)||0)));const tn=tc($('#dkTn').value);
   if(isTTN(tn,group))return flash($('#dkTn'),tn+' là Tiền trưởng nhóm — chưa đủ điều kiện, để trống hoặc chọn trưởng nhóm');
   if(tn!==tnOf(group)){const k=gkey(group),gg=S.reg.groups[k]||{name:group,ve:0,dt:0,tick:false};gg.name=gg.name||group;gg.tn=tn;S.reg.groups[k]=gg}
-  const thu=num($('#dkThu').value)||0;const dk0=readComp('#dkComp').slice(0,ve-1);if(!name&&dk0.some(x=>x.name))return flash($('#dkName'),'Đã nhập người đi kèm — nhập tên khách hàng');const dk=name?dk0:[];const id=uid();S.reg.kh[id]={id,name,ve,paid,thu,dk,tvvCode:t?.code||'',tvvName:t?t.name:tc(typed),group,tn,info:$('#dkInfo').checked,note:$('#dkNote').value.trim(),at:Date.now()};
+  const thu=num($('#dkThu').value)||0;const dk0=readComp('#dkComp').slice(0,ve-1);if(!name&&dk0.some(x=>x.name))return flash($('#dkName'),'Đã nhập người đi kèm — nhập tên khách hàng');const dk=name?dk0:[];const id=uid();S.reg.kh[id]={id,name,ve,paid,thu,dk,tvvCode:t?.code||'',tvvName:t?t.name:tc(typed),group,tn,info:!!name,dh:!!name&&$('#dkDh').checked,ht:!!name&&$('#dkHt').checked,note:$('#dkNote').value.trim(),at:Date.now()};
   rememberGroup(group);if(!t&&typed){const nt={name:tc(typed),group,code:'',tay:true};S.tvv.push(nt);dkT=nt;toast(`Đã ghi nhớ TVV mới ${nt.name} · nhóm ${group}`)}
-  regSnapshot();save();['#dkName','#dkNote'].forEach(s=>$(s).value='');$('#dkComp').innerHTML='';$('#dkCompWrap').hidden=true;$('#dkVe').value=1;$('#dkPaid').value=0;$('#dkThu').value='';$('#dkInfo').checked=false;if(t)dkT=t;if(dkT)$('#dkTvv').value=dkT.name;dkHint();renderReg();dkPopCount++;$('#dkPopN').textContent=`· đã thêm ${dkPopCount}`;toast('✓ Đã thêm '+(name||ve+' vé (chưa có tên KH)')+' — TVV '+(dkT?dkT.name:tc(typed))+' giữ nguyên để thêm tiếp');$('#dkName').focus()}
+  regSnapshot();save();['#dkName','#dkNote'].forEach(s=>$(s).value='');$('#dkComp').innerHTML='';$('#dkCompWrap').hidden=true;$('#dkVe').value=1;$('#dkPaid').value=0;$('#dkThu').value='';$('#dkDh').checked=$('#dkHt').checked=false;if(t)dkT=t;if(dkT)$('#dkTvv').value=dkT.name;dkHint();renderReg();dkPopCount++;$('#dkPopN').textContent=`· đã thêm ${dkPopCount}`;toast('✓ Đã thêm '+(name||ve+' vé (chưa có tên KH)')+' — TVV '+(dkT?dkT.name:tc(typed))+' giữ nguyên để thêm tiếp');$('#dkName').focus()}
 $('#dkAdd').onclick=dkAdd;
 document.addEventListener('click',e=>{const n=e.target.closest('.dpnative');if(n&&n.showPicker){try{n.showPicker()}catch(_){}}});
 /* pop-up pha lê nhập khách mới */
 var dkPopCount=0;
 function dkPopOpen(){if(ROLE==='ht')return;if(infoLocked())return toast('🔒 Đã khoá thông tin khách hàng — không nhập thêm khách');const o=$('#dkPop');if(!o.hidden)return;dkPopCount=0;$('#dkPopN').textContent='';o.hidden=false;document.body.classList.add('pop-on');
+  /* đang xem khách của một TVV → điền sẵn TVV đó */
+  const r=dkF.tvv&&dkTabN==='2'&&tvRows().find(x=>x.key===dkF.tvv);if(r){dkT=S.tvv.find(t=>norm(t.group)===norm(r.group)&&(r.code?t.code===r.code:norm(t.name)===norm(r.name)))||null;$('#dkTnMoi').checked=false;$('#dkGroup').value=r.group;$('#dkTvv').value=r.name;dkTnFill();dkHint()}
   requestAnimationFrame(()=>o.classList.add('on'));setTimeout(()=>(!$('#dkTn').value.trim()&&!$('#dkTvv').value.trim()?$('#dkTn'):$('#dkName')).focus(),120)}
 function dkPopClose(){const o=$('#dkPop');if(o.hidden)return;o.classList.remove('on');document.body.classList.remove('pop-on');$$('#dkPop .pick').forEach(p=>p.hidden=true);setTimeout(()=>{o.hidden=true},180);
   if(dkPopCount)toast(`Đã nhập ${dkPopCount} lượt khách`)}
@@ -2270,20 +2370,58 @@ $('#dkToCheckin').onclick=async()=>{const list=dkKhList();if(!list.length)return
   if(!await okAsk('Đưa vào danh sách Checkin',`Chép <b>${add.length}</b> khách đăng ký vào danh sách chờ Checkin?`,'Đưa vào'))return;
   add.forEach(c=>S.guests.push({id:uid(),name:c.name,tvvCode:c.tvvCode,tvvName:c.tvvName,group:c.group,fee:null,gift:false,note:[(+c.ve||1)>1?`Đi kèm ${(+c.ve)-1} người${compText(c)?': '+compText(c):''} (${c.ve} vé)`:'',c.note||''].filter(Boolean).join(' · '),ve:Math.max(1,+c.ve||1),registered:true,attended:false,at:null}));
   save();renderAll();toast(`Đã đưa ${add.length} khách vào danh sách Checkin`)};
-/* xuất Excel theo dõi đăng ký */
-$('#dkExport').onclick=async()=>{if(!window.ExcelJS)return toast('Chưa tải được thư viện Excel — kiểm tra mạng');
-  const wb=new ExcelJS.Workbook(),FN={name:'Times New Roman',size:12},th={style:'thin'},BD={top:th,left:th,bottom:th,right:th};
-  const sheet=(nm,cols,head,rows,title)=>{const w=wb.addWorksheet(nm);w.columns=cols.map(width=>({width}));w.mergeCells(1,1,1,cols.length);
-    const c=w.getCell(1,1);c.value=title;c.font={...FN,bold:true,size:14};c.alignment={horizontal:'center'};
-    w.addRow([]);w.addRow(head).eachCell(x=>{x.font={...FN,bold:true};x.border=BD;x.alignment={horizontal:'center',vertical:'middle',wrapText:true};x.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFDE3C8'}}});
-    rows.forEach(r=>w.addRow(r).eachCell({includeEmpty:true},x=>{x.font=FN;x.border=BD}));return w};
-  const E=EV(),act=dkRows().filter(r=>r.ve||r.dt||r.kh);
-  sheet('Tong hop nhom',[6,24,14,18,14,10,16,16],['TT','Tên nhóm','Số vé đăng ký','Mục tiêu doanh thu (triệu đ)','FYP dự kiến (triệu đ)','Đạt','Vé có thông tin KH','Đã có thông tin KH'],
-    [...act.map((r,i)=>[i+1,r.name,r.ve,r.dt,r.thu,r.dt?Math.round(r.thu/r.dt*100)+'%':'',r.info,r.tick?'x':'']),['','Tổng cộng',act.reduce((s,r)=>s+r.ve,0),act.reduce((s,r)=>s+r.dt,0),act.reduce((s,r)=>s+r.thu,0),'',act.reduce((s,r)=>s+r.info,0),act.filter(r=>r.tick).length]],
-    `THEO DÕI ĐĂNG KÝ ${E.hnUp} — NGÀY ${dmy(today())}`);
-  sheet('Khach dang ky',[6,26,10,36,14,24,14,16,14,26],['TT','Tên KH','Số vé','Người đi kèm (mối quan hệ)','FYP dự kiến (triệu đ)','TVV mời','Mã đại lý','Nhóm','KH có thông tin','Ghi chú'],
-    [...dkKhList().map((c,i)=>[i+1,tc(c.name),Math.max(1,+c.ve||1),compText(c),+c.thu||0,tc(c.tvvName),codeOf(c.tvvName,c.group,c.tvvCode),c.group,c.info?'x':'',c.note||'']),['','Tổng cộng',dkKhList().reduce((x,c)=>x+Math.max(1,+c.ve||1),0),'',dkKhList().reduce((x,c)=>x+(+c.thu||0),0),'','','','','']],`DANH SÁCH KHÁCH ĐĂNG KÝ ${E.hnUp}`);
-  const buf=await wb.xlsx.writeBuffer();download(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),`Theo doi dang ky ${dmy(today()).replace(/\//g,'.')}.xlsx`);toast('Đã xuất file theo dõi đăng ký')};
+/* tab TVV: thêm TVV và số vé nhập tay */
+var tvP=null;
+picker($('#tvT'),$('#tvPT'),{autoHi:false,tabPick:false,source:q=>searchTvv(q,8),render:tvvRender,onPick:t=>{tvP=t;$('#tvT').value=t.name;$('#tvG').value=t.group||'';$('#tvV').focus()}});
+picker($('#tvG'),$('#tvPG'),{autoHi:false,source:groupSource,render:groupRender,onPick:g=>{$('#tvG').value=g.name;$('#tvV').focus()}});
+$('#tvT').addEventListener('input',()=>{tvP=null});[$('#tvT'),$('#tvG')].forEach(autoCap);
+$('#tvV').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tvAddRow()}});
+async function tvAddRow(){const typed=$('#tvT').value.trim();if(!typed)return flash($('#tvT'),'Chọn TVV mời khách');
+  let grp=tc($('#tvG').value),t=tvP&&(!grp||norm(tvP.group)===norm(grp))?tvP:grp?tvvIn(typed,grp):matchTvvName(typed);if(!grp&&t)grp=t.group||'';if(!grp)return flash($('#tvG'),'Nhập nhóm của TVV');
+  const v=Math.round(num($('#tvV').value)||0);if(v<1)return flash($('#tvV'),'Nhập số lượng vé, từ 1 trở lên');
+  if(!t){if(await ask('Thêm TVV mới?',`<b>${esc(tc(typed))}</b> chưa có trong nhóm <b>${esc(grp)}</b>. Thêm TVV mới này?`,[{v:'yes',l:'Thêm TVV mới',primary:true},{v:'no',l:'Sửa lại'}])!=='yes')return $('#tvT').focus();
+    t={name:tc(typed),group:grp,code:'',tay:true};S.tvv.push(t);rememberGroup(grp)}
+  const key=tvKey(t.name,grp,t.code),had=tvRows().find(r=>r.key===key);
+  if(had&&had.veM&&had.veM!==v&&await ask('TVV đã có số vé',`<b>${esc(had.label)}</b> đang ghi <b>${had.veM} vé</b>. Đổi thành <b>${v} vé</b>?`,[{v:'yes',l:`Đổi thành ${v} vé`,primary:true},{v:'no',l:'Giữ nguyên'}])!=='yes')return;
+  tvPut({key,name:t.name,group:grp,code:t.code||''},v);dkSelTv=key;if(dkFilter&&dkFilter!==gkey(grp))dkFilter='';$('#dk3Q').value='';tvP=null;['#tvT','#tvG','#tvV'].forEach(x=>$(x).value='');renderReg();toast(`Đã ghi ${v} vé cho TVV ${t.name}`);$('#tvT').focus()}
+$('#tvAdd').onclick=tvAddRow;
+/* xuất Excel: 1 file 3 sheet nối nhau bằng công thức — KH → Tổng theo TVV → Tổng theo nhóm.
+   Dòng tổng đặt trên tiêu đề để vùng công thức bên dưới chừa 500 dòng cho người dùng thêm trong Excel. */
+function linkBook(){const wb=new ExcelJS.Workbook(),N1='Tổng theo nhóm',N2='Tổng theo TVV',N3='KH',E=EV(),FN={name:'Times New Roman',size:12},th={style:'thin'},BD={top:th,left:th,bottom:th,right:th},F0=6;
+  wb.calcProperties.fullCalcOnLoad=true;
+  const tv=tvRows(),ks=[];const byT=new Map(tv.map(r=>[r.key,r]));
+  dkKhList().forEach(c=>persons(c).forEach(p=>{if(p.name)ks.push({...p,t:byT.get(khTv(c)),at:c.at||0})}));
+  const ord=new Map(tv.map((r,i)=>[r.key,i]));ks.sort((a,b)=>ord.get(a.t.key)-ord.get(b.t.key)||a.at-b.at||a.i-b.i);
+  const gm=new Map();tv.forEach(r=>{let g=gm.get(r.gk);if(!g)gm.set(r.gk,g={ban:r.ban,name:r.group,ntv:0,ve:0,info:0});if(!r.rest)g.ntv++;g.ve+=r.ve;g.info+=r.info});const gs=[...gm.values()];
+  const gn=new Map(tv.map(r=>[r.gk,gm.get(r.gk).name])),L2=F0+tv.length+500,L3=F0+ks.length+500,L1=F0+gs.length+500,q=x=>'"'+String(x).replace(/"/g,'""')+'"';
+  const R2=c=>`'${N2}'!$${c}$${F0}:$${c}$${L2}`,R3=c=>`'${N3}'!$${c}$${F0}:$${c}$${L3}`,f=(formula,result)=>({formula,result});
+  const mk=(nm,w,title,note,head,sub)=>{const n=w.length,ws=wb.addWorksheet(nm,{views:[{state:'frozen',ySplit:F0-1}],pageSetup:{paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0}});ws.columns=w.map(width=>({width}));
+    ws.mergeCells(1,1,1,n);ws.mergeCells(2,1,2,n);const a=ws.getCell(1,1);a.value=title;a.font={...FN,bold:true,size:14};a.alignment={horizontal:'center'};const b=ws.getCell(2,1);b.value=note;b.font={...FN,italic:true};b.alignment={horizontal:'center'};
+    head.forEach((h,i)=>{ws.getCell(4,i+1).value=h;if(sub&&sub[i])ws.getCell(5,i+1).value=sub[i];else ws.mergeCells(4,i+1,5,i+1)});
+    for(const r of[4,5])for(let i=1;i<=n;i++){const x=ws.getCell(r,i);x.font={...FN,bold:true};x.border=BD;x.alignment={horizontal:'center',vertical:'middle',wrapText:true};x.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFDE3C8'}}}
+    ws.getRow(4).height=22;ws.getRow(5).height=22;return ws};
+  const put=(ws,r,vals,from,bold)=>vals.forEach((v,i)=>{const x=ws.getCell(r,i+1);x.value=v===''?null:v;x.font={...FN,bold:!!bold};x.border=BD;x.alignment={vertical:'middle',horizontal:i>=from?'center':undefined};if(bold)x.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFAF2E8'}}});
+  const hn=E.hnUp+(S.event.ngayHN?' — NGÀY '+dmy(S.event.ngayHN):''),sum=(c,l,res)=>f(`SUM(${c}${F0}:${c}${l})`,res),z=(l,k)=>l.reduce((a,x)=>a+x[k],0);
+  /* sheet 1 */
+  const w1=mk(N1,[24,24,20,16,22],`TỔNG THEO NHÓM ${hn}`,`Cộng tự động từ sheet “${N2}”`,['Ban','Nhóm','Số lượng TVV mời khách','Số lượng vé','Số lượng KH đã có thông tin']);
+  put(w1,3,['Tổng cộng',f(`COUNTA(B${F0}:B${L1})`,gs.length),sum('C',L1,z(gs,'ntv')),sum('D',L1,z(gs,'ve')),sum('E',L1,z(gs,'info'))],1,true);w1.getCell(3,2).numFmt='0" nhóm"';
+  gs.forEach((g,i)=>{const r=F0+i;put(w1,r,[g.ban,f(`HYPERLINK("#'${N2}'!B"&(${F0-1}+MATCH(${q(g.name)},${R2('B')},0)),${q(g.name)})`,g.name),
+    f(`COUNTIFS(${R2('B')},$B${r},${R2('C')},"?*",${R2('C')},"<>${NOTV}")`,g.ntv),f(`SUMIFS(${R2('D')},${R2('B')},$B${r})`,g.ve),f(`SUMIFS(${R2('E')},${R2('B')},$B${r})`,g.info)],2)});
+  /* sheet 2 */
+  const w2=mk(N2,[24,24,34,14,20,14,14],`TỔNG THEO TVV ${hn}`,`Số lượng vé nhập tay; các cột còn lại đếm tự động từ sheet “${N3}”. ĐH: đáo hạn · HTĐP: hoàn thành đóng phí`,['Ban','Nhóm','TVV','Số lượng vé','Số lượng KH có thông tin','Ghi chú số lượng',''],['','','','','','ĐH','HTĐP']);w2.mergeCells(4,6,4,7);
+  const nT=tv.filter(r=>!r.rest),nmN={};nT.forEach(r=>{const k=r.label.toLocaleLowerCase('vi');nmN[k]=(nmN[k]||0)+1});
+  put(w2,3,['Tổng cộng','',f(`COUNTIFS(C${F0}:C${L2},"?*",C${F0}:C${L2},"<>${NOTV}")`,nT.length),sum('D',L2,z(tv,'ve')),sum('E',L2,z(tv,'info')),sum('F',L2,z(tv,'dh')),sum('G',L2,z(tv,'ht'))],3,true);w2.getCell(3,3).numFmt='0" TVV"';w2.getCell(3,3).alignment={horizontal:'left',vertical:'middle'};
+  tv.forEach((t,i)=>{const r=F0+i,cr=`${R3('B')},$B${r},${R3('C')},$C${r},${R3('D')},"?*"`;
+    put(w2,r,[t.ban,gn.get(t.gk),t.info&&nmN[t.label.toLocaleLowerCase('vi')]===1?f(`HYPERLINK("#'${N3}'!C"&(${F0-1}+MATCH(${q(t.label)},${R3('C')},0)),${q(t.label)})`,t.label):t.label,t.ve,
+      f(`COUNTIFS(${cr})`,t.info),f(`COUNTIFS(${cr},${R3('E')},"x")`,t.dh),f(`COUNTIFS(${cr},${R3('F')},"x")`,t.ht)],3)});
+  /* sheet 3 */
+  const w3=mk(N3,[24,24,34,34,12,12],`DANH SÁCH KHÁCH HÀNG ${hn}`,`Mỗi người một dòng. Đánh x vào cột Đáo hạn, HTĐP; thêm dòng mới thì ghi đúng tên Nhóm và TVV như sheet “${N2}”`,['Ban','Nhóm','TVV','Họ tên khách hàng','Đáo hạn','HTĐP']);
+  put(w3,3,['Tổng cộng','','',f(`COUNTA(D${F0}:D${L3})`,ks.length),f(`COUNTIF(E${F0}:E${L3},"x")`,ks.filter(k=>k.dh).length),f(`COUNTIF(F${F0}:F${L3},"x")`,ks.filter(k=>k.ht).length)],4,true);w3.getCell(3,4).numFmt='0" khách"';w3.getCell(3,4).alignment={horizontal:'left',vertical:'middle'};
+  ks.forEach((k,i)=>put(w3,F0+i,[k.t.ban,gn.get(k.t.gk),k.t.label,tc(k.name),k.dh?'x':'',k.ht?'x':''],4));
+  [[w1,gs,'E'],[w2,tv,'G'],[w3,ks,'F']].forEach(([w,l,c])=>{if(l.length)w.autoFilter=`A5:${c}${F0-1+l.length}`});
+  return wb}
+$('#dkExport').onclick=async()=>{if(!window.ExcelJS)return toast('Chưa tải được thư viện Excel — kiểm tra mạng');if(!tvRows().length)return toast('Chưa có số liệu đăng ký để xuất');
+  const buf=await linkBook().xlsx.writeBuffer();download(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),`Dang ky HNKH 3 sheet ${dmy(today()).replace(/\//g,'.')}.xlsx`);toast('Đã xuất 1 file gồm 3 sheet liên kết')};
 
 /* ----- người đi kèm: từ 2 vé trở lên nhập họ tên + mối quan hệ ----- */
 const QUAN_HE=['Vợ','Chồng','Con','Bố','Mẹ','Anh/Chị/Em','Ông/Bà','Cháu','Bạn bè','Đồng nghiệp','Khác'];
@@ -2291,13 +2429,13 @@ function compText(c){return(c.dk||[]).filter(x=>x&&x.name).map(x=>x.name+(x.qh?'
 function compRows(box,n,cur){const el=typeof box==='string'?$(box):box;const old=readComp(el);cur=cur||old;
   el.innerHTML=Array.from({length:n},(_,i)=>{const v=cur[i]||{};return`<div class="comprow"><span class="count">${i+1}.</span>
     <input class="inp cname" placeholder="Họ tên người đi kèm" value="${esc(v.name||'')}" autocomplete="off">
-    <select class="inp cqh"><option value="">Mối quan hệ…</option>${QUAN_HE.map(q=>`<option${q===v.qh?' selected':''}>${q}</option>`).join('')}</select></div>`}).join('');
+    <select class="inp cqh"><option value="">Mối quan hệ…</option>${QUAN_HE.map(q=>`<option${q===v.qh?' selected':''}>${q}</option>`).join('')}</select><div class="cx"><label><input type="checkbox" class="cdh"${v.dh?' checked':''}> Đáo hạn</label><label title="Hoàn thành đóng phí"><input type="checkbox" class="cht"${v.ht?' checked':''}> HTĐP</label></div></div>`}).join('');
   el.querySelectorAll('.cname').forEach(autoCap)}
-function readComp(box){const el=typeof box==='string'?$(box):box;if(!el)return[];return[...el.querySelectorAll('.comprow')].map(r=>({name:tc(r.querySelector('.cname').value),qh:r.querySelector('.cqh').value}))}
+function readComp(box){const el=typeof box==='string'?$(box):box;if(!el)return[];return[...el.querySelectorAll('.comprow')].map(r=>({name:tc(r.querySelector('.cname').value),qh:r.querySelector('.cqh').value,dh:r.querySelector('.cdh').checked,ht:r.querySelector('.cht').checked}))}
 $('#dkVe').addEventListener('input',()=>{const n=Math.max(1,Math.round(num($('#dkVe').value)||1))-1;$('#dkCompWrap').hidden=n<1;$('#dkCompN').textContent=n?`(${n} người · họ tên và mối quan hệ)`:'';if(n>=1)compRows('#dkComp',n)});
 async function editComp(id){const c=S.reg.kh[id];if(!c)return;const n=Math.max(1,+c.ve||1)-1;if(n<1)return;
   const v=await ask('Người đi kèm',`<b>${esc(c.name)}</b> · ${c.ve} vé — nhập họ tên và mối quan hệ của ${n} người đi kèm:<div id="askComp" style="margin-top:10px"></div>`,[{v:'ok',l:'Lưu',primary:true},{v:'no',l:'Huỷ'}],()=>compRows('#askComp',n,c.dk||[]));
-  if(v!=='ok')return;c.dk=readComp('#askComp');save();renderReg();toast('Đã lưu người đi kèm của '+c.name)}
+  if(v!=='ok')return;c.dk=readComp('#askComp');regSnapshot();save();renderReg();toast('Đã lưu người đi kèm của '+c.name)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-khdk]');if(b){e.preventDefault();editComp(b.dataset.khdk)}});
 /* ----- liên kết Đăng ký → Checkin: mỗi khách đăng ký là 1 dòng chờ checkin (id cố định r_<id> để mọi máy trùng khớp) ----- */
 function syncRegToGuests(){const kh=(S.reg&&S.reg.kh)||{};let ch=false;
@@ -2323,19 +2461,19 @@ function regSnapshot(){syncRegToGuests();const rows=dkRows(),T=dkTotals(rows),g=
 function daysLeft(){const d=S.event.ngayHN;if(!d)return null;return Math.round((new Date(d+'T00:00')-new Date(today()+'T00:00'))/864e5)}
 function prevDay(d){return Object.keys(S.reg.days||{}).filter(x=>x<d).sort().pop()||null}
 /* "Tăng" = số vé NHẬP MỚI trong ngày (theo ngày giờ nhập) — không âm, không phụ thuộc số liệu chụp hôm trước */
-function newOn(d){const o={ve:0,info:0,n:0,g:{}};Object.values(S.reg.kh||{}).forEach(c=>{if(!c.at||atDay(c.at)!==d)return;const v=Math.max(1,+c.ve||1),k=gkey(c.group||'(Chưa rõ nhóm)');o.ve+=v;o.n++;if(c.info)o.info+=v;o.g[k]=(o.g[k]||0)+v});return o}
+function newOn(d){const o={ve:0,info:0,n:0,g:{}};Object.values(S.reg.kh||{}).forEach(c=>{if(!c.at||atDay(c.at)!==d)return;const v=Math.max(1,+c.ve||1),k=gkey(c.group||'(Chưa rõ nhóm)');o.ve+=v;o.n++;o.info+=nInfo(c);o.g[k]=(o.g[k]||0)+v});return o}
 const pmTxt=v=>v==null?'—':v>0?'▲ +'+v:v<0?'▼ '+v:'0',pmCls=v=>v>0?'up':v<0?'down':'';
 function renderDays(){const box=$('#dkDays');if(!box)return;const KH=Object.values(S.reg.kh||{}),days=[...new Set([...Object.keys(S.reg.days||{}),...KH.filter(c=>c.at).map(c=>atDay(c.at))])].filter(d=>d<=today()).sort().slice(-14);
   if(!days.length){box.innerHTML='<div class="none">Chưa có số liệu theo ngày. Số liệu tính theo ngày giờ nhập của từng khách.</div>';$('#dkT3').textContent='Tiến độ đăng ký theo ngày';return}
   /* tính theo ngày giờ nhập: lũy kế đến hết ngày d; nhập mới trong ngày; so với hôm trước = nhập mới hôm nay − nhập mới ngày trước đó */
-  const cum=d=>{let ve=0,info=0;KH.forEach(c=>{if(c.at&&atDay(c.at)>d)return;const v=Math.max(1,+c.ve||1);ve+=v;if(c.info)info+=v});return{ve,info}};
+  const cum=d=>{let ve=0,info=0;KH.forEach(c=>{if(c.at&&atDay(c.at)>d)return;const v=Math.max(1,+c.ve||1);ve+=v;info+=nInfo(c)});return{ve,info}};
   const rows=days.map(d=>{const c=cum(d),nw=newOn(d);return{d,ve:c.ve,info:c.info,dv:nw.ve,di:nw.info}});
   rows.forEach((r,i)=>{const p=i?rows[i-1]:null;r.pv=p?r.dv-p.dv:null;r.pi=p?r.di-p.di:null;r.pd=p?p.d:null});
   const mx=Math.max(1,...rows.map(r=>Math.max(r.ve,r.info))),last=rows[rows.length-1];
-  $('#dkT3').textContent=`Tiến độ theo ngày — đang báo cáo ngày ${dmy(last.d)}${last.d===today()?' (hôm nay)':''}: ${last.ve} vé${last.dv?` · +${last.dv} nhập mới`:''}`;
+  const nk=dkTotals(dkRows()).ve-last.ve;$('#dkT3').textContent=`Tiến độ theo ngày — đang báo cáo ngày ${dmy(last.d)}${last.d===today()?' (hôm nay)':''}: ${last.ve} vé${last.dv?` · +${last.dv} nhập mới`:''}`;
   box.innerHTML=`<div class="dcols">${rows.map(r=>`<div class="dcol" title="${dmy(r.d)}: ${r.ve} vé, ${r.info} KH có thông tin"><div class="dbars"><i class="b ve" data-h="${r.ve/mx*100}"></i><i class="b inf" data-h="${r.info/mx*100}"></i></div><em class="num">${r.ve}</em><span>${dmy(r.d).slice(0,5)}</span></div>`).join('')}</div>
     <div class="scroll" style="margin-top:12px"><table class="t daytbl"><thead><tr><th>Ngày</th><th class="n">Tổng vé<br><small>(lũy kế)</small></th><th class="n" title="Số vé nhập mới trong ngày (theo ngày giờ nhập)">Tăng<br><small>(nhập mới)</small></th><th class="n">KH có thông tin<br><small>(lũy kế)</small></th><th class="n">Tăng<br><small>(nhập mới)</small></th><th class="n">Tỷ lệ</th></tr></thead><tbody>${rows.slice().reverse().map(r=>{const cur=r.d===last.d;return`<tr class="${cur?'curday':''}"><td>${dmy(r.d)}${cur?' <span class="chip solid">Đang báo cáo</span>':''}</td><td class="n num"><b>${r.ve}</b></td><td class="n num ${r.dv>0?'up':''}">${r.dv?'+'+r.dv:'0'}</td><td class="n num">${r.info}</td><td class="n num ${r.di>0?'up':''}">${r.di?'+'+r.di:'0'}</td><td class="n num">${r.ve?Math.round(r.info/r.ve*100)+'%':'—'}</td></tr>`}).join('')}</tbody>
-      <tfoot><tr class="daytot"><td>Tổng cộng <small class="count">(${rows.length} ngày · đến ${dmy(last.d)})</small></td><td class="n num">${last.ve}</td><td class="n num up">+${rows.reduce((a,r)=>a+(r.dv||0),0)}</td><td class="n num">${last.info}</td><td class="n num up">+${rows.reduce((a,r)=>a+(r.di||0),0)}</td><td class="n num">${last.ve?Math.round(last.info/last.ve*100)+'%':'—'}</td></tr></tfoot></table></div>`;
+      <tfoot><tr class="daytot"><td>Tổng cộng <small class="count">(${rows.length} ngày · đến ${dmy(last.d)})</small></td><td class="n num">${last.ve}</td><td class="n num up">+${rows.reduce((a,r)=>a+(r.dv||0),0)}</td><td class="n num">${last.info}</td><td class="n num up">+${rows.reduce((a,r)=>a+(r.di||0),0)}</td><td class="n num">${last.ve?Math.round(last.info/last.ve*100)+'%':'—'}</td></tr></tfoot></table></div>${nk>0?`<p class="count" style="margin:10px 0 0">Bảng này tính theo ngày nhập khách, chưa gồm ${nk} vé TVV báo mà chưa nhập khách.</p>`:''}`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#dkDays .b').forEach(b=>b.style.height=b.dataset.h+'%')))}
 function renderDkTop(){const dl=daysLeft();if(document.activeElement!==$('#dkNgay'))$('#dkNgay').value=S.event.ngayHN||'';if(document.activeElement!==$('#dkNgayT'))$('#dkNgayT').value=dmy(S.event.ngayHN||'');if(document.activeElement!==$('#dkGioT'))$('#dkGioT').value=S.event.gioHN||'';$('#dkPhong').value=S.event.phong||'';renderLockNote();
   $('#dkLeft').innerHTML=dl==null?'<span class="count">Chưa đặt ngày hội nghị</span>':dl>0?`<span class="chip solid">⏳ Còn <b>${dl}</b> ngày</span>`:dl===0?'<span class="chip solid">📅 Hôm nay là ngày hội nghị</span>':`<span class="chip">Đã qua ${-dl} ngày</span>`;
@@ -2525,7 +2663,7 @@ async function exportDayReport(d){if(typeof ROLE!=='undefined'&&ROLE==='ht')retu
 function khCount(){const by={},T={kh:0,dk:0,vt:0,tong:0,info:0,den:0,thu:0,paid:0};
   for(const c of Object.values((S.reg&&S.reg.kh)||{})){const v=Math.max(1,+c.ve||1),k=c.group||'(Chưa có nhóm)',g=by[k]=by[k]||{name:k,kh:0,dk:0,vt:0,tong:0,info:0,den:0,thu:0,paid:0,tvv:new Set()};
     const gu=c.name&&S.guests.find(x=>x.regId===c.id),den=gu&&gu.attended?v:0;
-    for(const o of[g,T]){if(c.name){o.kh++;o.dk+=v-1}else o.vt+=v;o.tong+=v;if(c.info)o.info+=v;o.den+=den;o.thu+=+c.thu||0;o.paid+=Math.min(v,+c.paid||0)}if(c.tvvName)g.tvv.add(norm(c.tvvName))}
+    for(const o of[g,T]){if(c.name){o.kh++;o.dk+=v-1}else o.vt+=v;o.tong+=v;o.info+=nInfo(c);o.den+=den;o.thu+=+c.thu||0;o.paid+=Math.min(v,+c.paid||0)}if(c.tvvName)g.tvv.add(norm(c.tvvName))}
   T.groups=Object.values(by).sort((a,b)=>b.tong-a.tong||a.name.localeCompare(b.name,'vi'));return T}
 function addCountSheet(wb){const T=khCount();if(!T.tong)return;const th={style:'thin'},BD={top:th,left:th,bottom:th,right:th},FN={name:'Times New Roman',size:12},E=EV();
   const ws=wb.addWorksheet('So luong khach hang',{views:[{state:'frozen',ySplit:3}]});
@@ -2691,8 +2829,10 @@ const _confRows1=confRows;confRows=function(){const l=_confRows1();if(isAdmin()&
 const _renderSync0=renderSync;renderSync=function(){_renderSync0();if(ROLE==='tk'){tkRemember();regBackfill()}confRegister();
   if(ROLE==='ht'&&SYNC_OK&&!SY.on&&$('#login').hidden)lgShow('htcode')};
 /* người hỗ trợ: phần Đăng ký chỉ xem tổng hợp, không sửa */
-const _renderReg0=renderReg;renderReg=function(){if(ROLE==='ht')dkTabN='1';_renderReg0();
-  const LK=infoLocked();$$('#v-dangky input,#v-dangky select,#v-dangky textarea').forEach(el=>{if(el.id==='dkQ'||el.id==='dkOnly'||el.id==='dk2Q'||el.dataset.dkf!=null||el.dataset.dkh!=null||el.id==='dk2Group')return;el.disabled=ROLE==='ht'||(LK&&!!el.closest('#dk2Table,#dkPop'))})};
+const _renderReg0=renderReg;renderReg=function(){if(ROLE==='ht')dkTabN='1';const ae=navOf(document.activeElement);
+  if(ae&&ae.offsetParent&&ae.value!==ae.defaultValue){dkPend=true;return}const id=ae&&ae.dataset.nav;dkPend=false;_renderReg0();
+  if(id){const el=$$('#v-dangky [data-nav]').find(x=>x.dataset.nav===id);if(el&&el.offsetParent)el.focus({preventScroll:true})}
+  const LK=infoLocked();$$('#v-dangky input,#v-dangky select,#v-dangky textarea').forEach(el=>{if(el.id==='dkQ'||el.id==='dkOnly'||el.id==='dk2Q'||el.id==='dk3Q'||el.dataset.dkf!=null||el.id==='dk2Group'||el.id==='dk3Group')return;el.disabled=ROLE==='ht'||(LK&&!!el.closest('#dk2Table,#dkPop'))||(el.dataset.pf!=null&&el.disabled)})};
 function roleInit(){if(ROLE==='tk'&&!isAdmin())setRole('');applyRole();if(!ROLE)return lgShow('role');if(ROLE==='ht'&&SYNC_OK&&!SY.on)lgShow('htcode')}
 /* ----- xoá hội nghị (chỉ thư ký) ----- */
 var delBusy=false;
