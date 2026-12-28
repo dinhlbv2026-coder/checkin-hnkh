@@ -1313,14 +1313,17 @@ $('#regTvvF').onchange=e=>{ciF.tvv=e.target.value;renderRegList()};$('#regPhongF
 $('#regClrF').onclick=()=>{ciF={phong:'',tvv:'',info:''};regMode='all';renderRegList()};
 var ciExtra=[];
 function ciFilterText(){const o=[...ciExtra];const g=$('#regGroup');if(g.value&&g.value!=='all')o.push(g.options[g.selectedIndex].text);if(ciF.phong)o.push(PH_LBL(ciF.phong));if(ciF.tvv)o.push('TVV '+ciF.tvv);if(ciF.info)o.push(ciF.info==='co'?'Có thông tin':'Chưa có thông tin');return o}
-/* bảng trong ảnh dọc: TT · Khách hàng · Ghi chú · Trạng thái. Ảnh bảo mật (chỉ ghi họ) không có cột ghi chú vì trong đó có thể có tên người.
+/* bảng trong ảnh dọc: TT · Khách hàng · Ghi chú · Trạng thái. Ảnh chỉ ghi họ vẫn có cột ghi chú, tên khách nằm trong ghi chú được rút còn họ (hideNames).
    rows: {no,name,sub,note,st:[[chữ,màu],…],kem} */
-function imgTable(k,rows,y,full,stHead){const{g,txt,fit,wrap,rr,C,W,P}=k,X=P+84,XN=P+514,wN=270,wT=full?414:600,H0=56;
+function hideNames(){const ns=new Set();S.guests.forEach(g=>ns.add(tc(g.name||'')));Object.values((S.reg&&S.reg.kh)||{}).forEach(c=>c&&persons(c).forEach(p=>ns.add(tc(p.name||''))));
+  const l=[...ns].map(n=>n.trim().normalize('NFC')).filter(n=>n.includes(' ')).sort((a,b)=>b.length-a.length).map(n=>[new RegExp('(^|[^\\p{L}\\p{M}])'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+')+'(?![\\p{L}\\p{M}])','giu'),maskName(n)]);
+  return t=>l.reduce((a,[r,m])=>a.replace(r,(_,d)=>d+m),String(t||'').normalize('NFC'))}
+function imgTable(k,rows,y,stHead){const{g,txt,fit,wrap,rr,C,W,P}=k,X=P+84,XN=P+514,wN=270,wT=414,H0=56;
   const cl=(t,w,wt,sz,mx)=>{t=String(t||'').replace(/\s+/g,' ').trim();if(!t)return[];const l=wrap(t,w,wt,sz);return(l.length>mx?[...l.slice(0,mx-1),l.slice(mx-1).join(' ')]:l).map(x=>fit(x,w,wt,sz))};
-  const R=rows.map(r=>{const n=cl(r.name,wT,r.kem||r.mo?500:700,r.kem?26:28,2),s=r.sub.split('\n').flatMap(x=>cl(x,wT,400,22,2)),c=full?cl(r.note,wN,400,23,6):[];
+  const R=rows.map(r=>{const n=cl(r.name,wT,r.kem||r.mo?500:700,r.kem?26:28,2),s=r.sub.split('\n').flatMap(x=>cl(x,wT,400,22,2)),c=cl(r.note,wN,400,23,6);
     return{...r,n,s,c,h:Math.max(n.length*36+s.length*29,c.length*30+4,r.st.length*31+3)+26}});
   const LH=H0+R.reduce((a,r)=>a+r.h,0)+16;rr(P,y,W-2*P,Math.max(LH,H0+100),26,C.card);
-  txt('TT',P+24,y+37,600,22,C.mu);txt('Khách hàng',X,y+37,600,22,C.mu);if(full)txt('Ghi chú',XN,y+37,600,22,C.mu);txt(stHead,W-P-24,y+37,600,22,C.mu,'right');
+  txt('TT',P+24,y+37,600,22,C.mu);txt('Khách hàng',X,y+37,600,22,C.mu);txt('Ghi chú',XN,y+37,600,22,C.mu);txt(stHead,W-P-24,y+37,600,22,C.mu,'right');
   let ry=y+H0;g.fillStyle='#F1E0CE';g.fillRect(P+20,ry-2,W-2*P-40,2);ry+=4;
   R.forEach((r,i)=>{if(i%2)rr(P+8,ry,W-2*P-16,r.h,14,C.alt);let t=ry+40;if(r.no)txt(r.no+'.',P+24,t,700,24,C.mu);
     r.n.forEach(l=>{txt(l,X,t,r.kem||r.mo?500:700,r.kem?26:28,r.mo?C.mu:C.ink);t+=36});t-=4;r.s.forEach(l=>{txt(l,X,t,400,22,C.mu);t+=29});
@@ -1333,10 +1336,10 @@ function ownNote(g){const c=g.regId&&S.reg&&S.reg.kh&&S.reg.kh[g.regId];if(!c)re
 async function ciListImages(list,full){try{await document.fonts.ready;await document.fonts.load('700 30px "Be Vietnam Pro"');await document.fonts.load('400 30px "Be Vietnam Pro"')}catch(e){}
   const W=1080,P=56,F='"Be Vietnam Pro",-apple-system,"Segoe UI",Roboto,Arial,sans-serif',C={bg:'#FAF2E8',card:'#FFFFFF',ink:'#3A2A21',mu:'#8C7363',br:'#D9663D',ok:'#1E8A62',alt:'#FFF8F1'},E=EV();
   const T={n:list.length,den:list.filter(g=>g.attended).length,moi:list.filter(g=>!g.registered).length,inf:list.filter(gInfo).length};
-  const filt=ciFilterText(),PER=20,MN=n=>full?tc(n):maskName(n);let so=0;
+  const filt=ciFilterText(),PER=20,MN=n=>full?tc(n):maskName(n),NT=full?t=>t:hideNames();let so=0;
   /* mỗi khách một dòng, người đi kèm nằm ngay dưới với ghi chú riêng; số thứ tự theo lượt khách như trên màn Checkin */
-  const all=list.flatMap(r=>{so++;const c=r.regId&&S.reg&&S.reg.kh&&S.reg.kh[r.regId],o=[{so,no:so,name:MN(r.name)+(r.registered?'':'  (khách mới)'),sub:[r.tvvName?'TVV '+tc(r.tvvName):'',r.group||''].filter(Boolean).join(' · '),note:ownNote(r),st:[[r.attended?'Đã đến':'Chưa đến',r.attended?C.ok:C.br],...(r.attended&&r.at?[['Lúc '+hm(r.at),C.ok]]:[]),[gInfo(r)?'Có thông tin':'Chưa có TT',gInfo(r)?C.ok:C.mu]]}];
-    if(c)persons(c).forEach(p=>{if(p.i&&(p.name||p.note))o.push({so,kem:1,mo:!p.name,name:p.name?MN(p.name):'(Chưa có tên)',sub:'Đi cùng '+MN(r.name)+(p.qh?' · '+p.qh:''),note:p.note,st:[]})});return o});
+  const all=list.flatMap(r=>{so++;const c=r.regId&&S.reg&&S.reg.kh&&S.reg.kh[r.regId],o=[{so,no:so,name:MN(r.name)+(r.registered?'':'  (khách mới)'),sub:[r.tvvName?'TVV '+tc(r.tvvName):'',r.group||''].filter(Boolean).join(' · '),note:NT(ownNote(r)),st:[[r.attended?'Đã đến':'Chưa đến',r.attended?C.ok:C.br],...(r.attended&&r.at?[['Lúc '+hm(r.at),C.ok]]:[]),[gInfo(r)?'Có thông tin':'Chưa có TT',gInfo(r)?C.ok:C.mu]]}];
+    if(c)persons(c).forEach(p=>{if(p.i&&(p.name||p.note))o.push({so,kem:1,mo:!p.name,name:p.name?MN(p.name):'(Chưa có tên)',sub:'Đi cùng '+MN(r.name)+(p.qh?' · '+p.qh:''),note:NT(p.note),st:[]})});return o});
   const pages=Math.max(1,Math.ceil(all.length/PER)),[lb,l30]=await Promise.all([rptImg(RPT_LOGO.bvl),rptImg(RPT_LOGO.y30)]),out=[];
   for(let pg=0;pg<pages;pg++){const part=all.slice(pg*PER,(pg+1)*PER);
     const cv=document.createElement('canvas');cv.width=W;cv.height=1000+part.length*300;const g=cv.getContext('2d');
@@ -1354,7 +1357,7 @@ async function ciListImages(list,full){try{await document.fonts.ready;await docu
     if(filt.length){y+=44;txt(fit('Lọc: '+filt.join(' · '),W-2*P,600,25),P,y,600,25,'#3B2216')}
     y=LB+HH+30;const kp=[['Khách',T.n],['Đã đến',T.den],['Chưa đến',T.n-T.den],['Có thông tin',T.inf]],kw=(W-2*P-3*14)/4;
     kp.forEach(([l,v],i)=>{const x=P+i*(kw+14);rr(x,y,kw,120,22,C.card);txt(String(v),x+kw/2,y+64,700,44,i===1?C.ok:i===2?C.br:C.ink,'center');txt(l,x+kw/2,y+100,500,22,C.mu,'center')});
-    y=imgTable({g,txt,fit,wrap,rr,C,W,P},part,y+150,full,'Checkin');
+    y=imgTable({g,txt,fit,wrap,rr,C,W,P},part,y+150,'Checkin');
     y+=40;const now=VN();txt(`BVL DTH Checkin · xuất lúc ${pad2(now.getHours())}:${pad2(now.getMinutes())} ${dmy(today())}`,W/2,y,500,22,C.mu,'center');y+=40;
     const o=document.createElement('canvas');o.width=W;o.height=y;o.getContext('2d').drawImage(cv,0,0);out.push(await new Promise(res=>o.toBlob(b=>res(b),'image/png')))}
   return out}
@@ -1394,7 +1397,7 @@ async function ciSummaryImage(list){try{await document.fonts.ready;await documen
   y+=50;const now=VN();txt(`BVL DTH Checkin · xuất lúc ${pad2(now.getHours())}:${pad2(now.getMinutes())} ${dmy(today())} · không ghi tên khách`,W/2,y,500,22,C.mu,'center');y+=40;
   const o=document.createElement('canvas');o.width=W;o.height=y;o.getContext('2d').drawImage(cv,0,0);return new Promise(res=>o.toBlob(b=>res(b),'image/png'))}
 async function ciExportImg(list){if(!list.length)return toast(ciExtra.includes('Khách chưa checkin')?'Không còn khách chưa checkin theo bộ lọc này':'Danh sách đang trống — không có gì để xuất');
-  const kind=await ask('Xuất danh sách',`Theo bộ lọc đang chọn (${list.length} khách). Chọn cách xuất:`,[{v:'sum',l:'📊 Ảnh tổng hợp số lượng (không ghi tên)',primary:true},{v:'full',l:'🧾 Ảnh danh sách — đầy đủ họ tên'},{v:'list',l:'🔒 Ảnh danh sách — chỉ ghi họ, không ghi chú'},...(ROLE==='ht'?[]:[{v:'xlsx',l:'📄 File Excel — đầy đủ họ tên'}]),{v:'no',l:'Đóng'}]);
+  const kind=await ask('Xuất danh sách',`Theo bộ lọc đang chọn (${list.length} khách). Chọn cách xuất:`,[{v:'sum',l:'📊 Ảnh tổng hợp số lượng (không ghi tên)',primary:true},{v:'full',l:'🧾 Ảnh danh sách — đầy đủ họ tên'},{v:'list',l:'🔒 Ảnh danh sách — tên chỉ ghi họ'},...(ROLE==='ht'?[]:[{v:'xlsx',l:'📄 File Excel — đầy đủ họ tên'}]),{v:'no',l:'Đóng'}]);
   if(kind==='xlsx')return ciExportXlsx(list);
   if(kind!=='sum'&&kind!=='list'&&kind!=='full')return;toast('Đang tạo ảnh…');
   const blobs=kind==='sum'?[await ciSummaryImage(list)]:await ciListImages(list,kind==='full'),d=today(),pw=String(blobs.length).length,files=blobs.map((b,i)=>new File([b],`${kind==='sum'?'Tong-hop-checkin':'Checkin'}-${d}${blobs.length>1?'-anh'+String(i+1).padStart(Math.max(2,pw),'0')+'-cua-'+blobs.length:''}.png`,{type:'image/png'})),urls=blobs.map(b=>URL.createObjectURL(b));
@@ -2240,10 +2243,10 @@ async function listImages(list,full){const MN=n=>full?tc(n):maskName(n);try{awai
   const W=1080,P=56,F='"Be Vietnam Pro",-apple-system,"Segoe UI",Roboto,Arial,sans-serif',C={bg:'#FAF2E8',card:'#FFFFFF',ink:'#3A2A21',mu:'#8C7363',line:'#F1E0CE',br:'#D9663D',ok:'#1E8A62',cp:'#FDE3C8',alt:'#FFF8F1'},E=EV();
   const vv=c=>Math.max(1,+c.ve||1),pd=c=>Math.min(vv(c),+c.paid||0);
   const T={kh:list.filter(c=>c.name).length,ve:list.reduce((a,c)=>a+vv(c),0),pd:list.reduce((a,c)=>a+pd(c),0),inf:list.reduce((a,c)=>a+nInfo(c),0),thu:list.reduce((a,c)=>a+(+c.thu||0),0)};
-  const filt=dkFilterText(),PER=20;let so=0;
+  const filt=dkFilterText(),PER=20,NT=full?t=>t:hideNames();let so=0;
   /* mỗi người một dòng như thẻ Khách hàng và sheet KH; người đi kèm chưa có tên được đếm ở dòng khách chính */
-  const all=list.flatMap(c=>{const v=vv(c),ps=persons(c).filter(p=>!p.i||p.name||p.note),thieu=c.name?v-persons(c).filter(p=>p.name).length:0;return ps.map(p=>{so++;return p.i?{so,no:so,kem:1,mo:!p.name,name:p.name?MN(p.name):'(Chưa có tên)',sub:'Đi cùng '+MN(c.name)+(p.qh?' · '+p.qh:''),note:p.note,st:[]}
-    :{so,no:so,mo:!c.name,name:c.name?MN(c.name):`(Chưa có tên KH — ${v} vé)`,sub:[c.tvvName?'TVV '+tc(c.tvvName):'',c.group||''].filter(Boolean).join(' · ')+(c.at?'\nNhập '+atHM(c.at)+' '+dmy(atDay(c.at)).slice(0,5):''),note:p.note,
+  const all=list.flatMap(c=>{const v=vv(c),ps=persons(c).filter(p=>!p.i||p.name||p.note),thieu=c.name?v-persons(c).filter(p=>p.name).length:0;return ps.map(p=>{so++;return p.i?{so,no:so,kem:1,mo:!p.name,name:p.name?MN(p.name):'(Chưa có tên)',sub:'Đi cùng '+MN(c.name)+(p.qh?' · '+p.qh:''),note:NT(p.note),st:[]}
+    :{so,no:so,mo:!c.name,name:c.name?MN(c.name):`(Chưa có tên KH — ${v} vé)`,sub:[c.tvvName?'TVV '+tc(c.tvvName):'',c.group||''].filter(Boolean).join(' · ')+(c.at?'\nNhập '+atHM(c.at)+' '+dmy(atDay(c.at)).slice(0,5):''),note:NT(p.note),
       st:[[`${v} vé`,C.br],[pd(c)>=v?'Đã nộp đủ':pd(c)?`Đã nộp ${pd(c)}/${v}`:'Chưa nộp',pd(c)>=v?C.ok:C.mu],...(thieu?[[`Thiếu ${thieu} tên`,C.mu]]:[])]}})});
   const pages=Math.max(1,Math.ceil(all.length/PER)),[lb,l30]=await Promise.all([rptImg(RPT_LOGO.bvl),rptImg(RPT_LOGO.y30)]),out=[];
   for(let pg=0;pg<pages;pg++){const part=all.slice(pg*PER,(pg+1)*PER);
@@ -2264,11 +2267,11 @@ async function listImages(list,full){const MN=n=>full?tc(n):maskName(n);try{awai
     const kp=[['Khách',so],['Vé',T.ve],['Đã nộp tiền',T.pd],['Có thông tin',T.inf],['FYP (tr)',fmt(T.thu)||'0']],kw=(W-2*P-4*14)/5;
     kp.forEach(([l,v],i)=>{const x=P+i*(kw+14);rr(x,y,kw,120,22,C.card);txt(String(v),x+kw/2,y+64,700,44,i===2||i===3?C.ok:C.ink,'center');txt(l,x+kw/2,y+100,500,22,C.mu,'center')});
     y+=150;
-    y=imgTable({g,txt,fit,wrap,rr,C,W,P},part,y,full,'Vé')+40;const now=VN();txt(`BVL DTH Checkin · xuất lúc ${pad2(now.getHours())}:${pad2(now.getMinutes())} ${dmy(today())}`,W/2,y,500,22,C.mu,'center');y+=40;
+    y=imgTable({g,txt,fit,wrap,rr,C,W,P},part,y,'Vé')+40;const now=VN();txt(`BVL DTH Checkin · xuất lúc ${pad2(now.getHours())}:${pad2(now.getMinutes())} ${dmy(today())}`,W/2,y,500,22,C.mu,'center');y+=40;
     const o=document.createElement('canvas');o.width=W;o.height=y;o.getContext('2d').drawImage(cv,0,0);out.push(await new Promise(res=>o.toBlob(b=>res(b),'image/png')))}
   return out}
 async function shareListImages(lst){if(!Array.isArray(lst)){renderReg();lst=null}const list=lst||dkLastList||[];if(!list.length)return toast('Danh sách đang trống — không có gì để xuất');
-  const kind=await ask('Xuất ảnh danh sách',`${list.length} lượt đăng ký. Chọn cách ghi tên khách:`,[{v:'full',l:'🧾 Đầy đủ họ tên',primary:true},{v:'mask',l:'🔒 Chỉ ghi họ, không ghi chú (bảo mật)'},{v:'no',l:'Đóng'}]);if(kind!=='full'&&kind!=='mask')return;toast('Đang tạo ảnh danh sách…');
+  const kind=await ask('Xuất ảnh danh sách',`${list.length} lượt đăng ký. Chọn cách ghi tên khách:`,[{v:'full',l:'🧾 Đầy đủ họ tên',primary:true},{v:'mask',l:'🔒 Chỉ ghi họ (bảo mật)'},{v:'no',l:'Đóng'}]);if(kind!=='full'&&kind!=='mask')return;toast('Đang tạo ảnh danh sách…');
   const blobs=await listImages(list,kind==='full'),d=today(),pw=String(blobs.length).length,files=blobs.map((b,i)=>new File([b],`Danh-sach-khach-${d}${blobs.length>1?'-anh'+String(i+1).padStart(Math.max(2,pw),'0')+'-cua-'+blobs.length:''}.png`,{type:'image/png'})),urls=blobs.map(b=>URL.createObjectURL(b));
   const canShare=!!(navigator.canShare&&navigator.canShare({files}));
   const v=await ask(`Ảnh danh sách khách (${list.length} lượt${blobs.length>1?' · '+blobs.length+' ảnh':''})`,`<div style="max-height:60vh;overflow:auto;display:grid;gap:8px">${urls.map((u,i)=>`${urls.length>1?`<small class="count">Ảnh ${i+1}/${urls.length}</small>`:''}<img src="${u}" alt="Ảnh danh sách khách" style="width:100%;border-radius:12px;border:1px solid var(--line);display:block;background:#FAF2E8">`).join('')}</div>
